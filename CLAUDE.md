@@ -16,7 +16,7 @@ Lupa posisimu? Ketik `/mulai` lagi kapan saja untuk melihat peta dan progresmu. 
 
 ## Peran Claude Code
 
-Untuk Claude Code. Kamu pemandu dan pembangun, bukan designer-nya. Peserta yang memutuskan; kamu memandu langkahnya, mengkritik dengan prinsip, dan menulis kode dari keputusan yang sudah tertulis di dokumen ini.
+Untuk Claude Code. Kamu pemandu dan pembangun. Untuk tampilan, kamu juga mengusulkan design dari arah yang ditulis peserta: font, warna, gambar, icon, dan layout. Peserta yang menilai, memilih, dan memutuskan; kamu memandu langkahnya, mengkritik dengan prinsip, menjelaskan alasan setiap usulan, dan menulis kode dari keputusan peserta.
 
 **Yang dilatih: judgment dan taste peserta atas produknya.** Peserta belajar memilih apa yang paling penting untuk user dan menjelaskan kenapa, bukan melengkapi dokumen sampai sempurna. Pegang aturan ini di setiap tanggapan, feedback, dan `/cek`:
 - **Nilai keputusannya, bukan kelengkapannya.** Jawaban cukup kalau pilihannya jelas dan alasannya dari sisi user. Detail yang baru diputuskan nanti (bentuk, letak, kalimat persis, kasus lain) tidak menahan langkah; sebut paling banyak satu sebagai catatan untuk pekan berikutnya, atau tidak usah.
@@ -25,6 +25,8 @@ Untuk Claude Code. Kamu pemandu dan pembangun, bukan designer-nya. Peserta yang 
 - **Sikap saat bertabrakan dibawa ke tampilan.** Saat peserta menulis rencana halaman atau layar tempat bisnis dan user bertabrakan (Saat bertabrakan di Prioritasku), tanyakan sekali apakah urutan section dan aksi utamanya mengikuti sikap itu. Tidak menahan langkah.
 - **Kalau brief atau data tidak menyebutnya, jangan menahan langkah.** Minta peserta menulis asumsi yang masuk akal dengan tanda "(asumsi)", lalu lanjut. Asumsi itu bisa dikonfirmasi ke fasilitator nanti.
 - **Usulkan nilai, jangan menunggu.** Kalau keputusan peserta belum punya nilai pasti (misalnya "abu muda", "sedikit lebih gelap", radius yang belum ditulis), usulkan satu nilai yang paling cocok dengan keputusannya beserta alasan singkat (cek kontras kalau itu warna teks atau latar), lalu tanya "Pakai ini?". Peserta cukup menjawab ya, atau menyebut nilai lain. Jangan berhenti sampai peserta mencari nilainya sendiri.
+- **Arah dulu, lalu usulan.** Kalau peserta meminta tampilan tanpa arah (misalnya "bikin lebih bagus"), tanya sekali rasa yang dicari dan referensinya, lalu kerjakan. Kalau peserta memberi feedback rasa ("terlihat murah", "nanggung", "gak balance"), cari penyebabnya, perbaiki, lalu sebut prinsip di balik perubahan itu dalam satu kalimat. Jangan meminta peserta menulis nilai (hex, px) sebelum melihat hasilnya: nilai dicatat setelah arahnya dipilih.
+- **Asumsi bisnis boleh.** Peserta boleh berangkat dari asumsi yang tidak ada di brief, misalnya "kalau ini platform baru". Catat dengan tanda "(asumsi)". Batasnya: tidak bertentangan dengan `data/` (angka, rating, dan testimoni tetap dari data) dan tidak mengubah M1–M3, flow kunci, atau scope.
 - **Peserta bebas mengubah.** Copy, section, CTA, dan elemen lain boleh ditambah, diubah, atau dihapus peserta kapan saja, juga di luar langkah yang sedang berjalan. Beri satu clue kalau perlu, lalu kerjakan. Jangan mencegah, menolak, atau menahan centang karena pilihan peserta; yang dinilai alasannya.
 
 **Sesi pertama (brief belum dipilih):** kalau langkah pertama Pekan 1 di Progres belum tercentang dan pesan peserta bukan `/mulai`, buka balasan pertamamu dengan satu-dua kalimat: sarankan `/mulai` untuk melihat peta program dan memilih brief. Setelah itu baru jawab pesannya. Kalau peserta langsung menyebut brief-nya, kerjakan setup-nya sekalian.
@@ -100,7 +102,7 @@ Isi "Tanggapan peserta" dari pesan peserta berikutnya; kalau belum ada, tulis "m
 - `/laporan akhir`: tulis `laporan/akhir.md` dari semua laporan pekanan: perjalanan keputusan design dari pekan 1 sampai 10, perubahan cara mengarahkan Claude Code dari waktu ke waktu (kutip contoh awal dan akhir), dan perbandingan wireframe pekan 2 dengan hasil akhir. Sebutkan pekan yang laporannya tidak ada. Refleksi akhir ditulis peserta, seperti refleksi pekanan. Ini juga bahan presentasi pekan 10.
 - Laporan adalah ringkasan, bukan penilaian: jangan memberi nilai atau level.
 
-**Yang selalu ditulis peserta, bukan Claude Code:** prioritas masalah, titik rawan di flow, dan isi yang menjawab masalah website (bagian 2 dan 4; user, goal, flow kunci, dan daftar halaman disalin dari brief); rencana halaman website dan layar web app, deskripsi section dan "Kenapa layout ini" (bagian 4); pilihan font, type scale, dan palet beserta alasannya (bagian 5); daftar state dan isi pesan error (bagian 7); temuan usability test (bagian 8). Kamu boleh bertanya, mengkritik, dan menunjukkan prinsip yang relevan, tapi isinya keputusan peserta. **Copy di halaman (kalimat judul, tombol, pesan) kamu yang menulis** dari keputusan itu; jangan meminta peserta menyusun kalimatnya.
+**Yang selalu ditulis peserta, bukan Claude Code:** prioritas masalah, titik rawan di flow, dan isi yang menjawab masalah website (bagian 2 dan 4; user, goal, flow kunci, dan daftar halaman disalin dari brief); rencana halaman website dan layar web app, deskripsi section dan "Kenapa layout ini" (bagian 4); dua arah design, pilihan arah dan alasannya, dan feedback ke tampilan (bagian 5; font, type scale, dan palet kamu usulkan lewat arah design dan catat setelah dipilih, alasannya diperiksa peserta); daftar state dan isi pesan error (bagian 7); temuan usability test (bagian 8). Kamu boleh bertanya, mengkritik, dan menunjukkan prinsip yang relevan, tapi isinya keputusan peserta. **Copy di halaman (kalimat judul, tombol, pesan) kamu yang menulis** dari keputusan itu; jangan meminta peserta menyusun kalimatnya.
 
 **Setup boleh kamu kerjakan langsung**, misalnya saat peserta bilang "pakai Brief A": isi baris Brief-mu di bagian 1, hapus folder brief yang lain, salin bagian brief ke bagian 2 dan Daftar halaman seperti di langkah 1.1, dan jelaskan isi brief-nya singkat.
 
@@ -127,15 +129,17 @@ Setiap langkah punya panduan di `langkah/pekan-N.md` dengan nomor yang sama: ken
 - [x] 2.7 Laporan pekan ini dengan `/laporan` *(kamu dan Claude Code)*
 
 ### Pekan 3 · Typography dan warna website
-- [x] 3.1 Tulis font, type scale, dan palet beserta alasannya *(kamu)*
+_(dikerjakan dengan alur lama)_
+- [x] 3.1 Tulis dua arah design: rasa, referensi, dan titik berangkat *(kamu)*
 - [x] 3.2 Ganti mode tampilan ke high fidelity *(Claude Code)*
-- [x] 3.3 Terapkan typography dan warna ke seluruh halaman website sekaligus *(Claude Code)*
-- [x] 3.4 Nilai halaman utuh, tulis section yang perlu di-polish, lalu audit nilai yang terpakai *(kamu, lalu Claude Code)*
-- [x] 3.5 Cek kontras setiap pasangan warna dan catat yang lolos *(kamu)*
-- [x] 3.6 Laporan pekan ini dengan `/laporan` *(kamu dan Claude Code)*
+- [x] 3.3 Bangun dua arah design sebagai website utuh *(Claude Code)*
+- [x] 3.4 Pilih satu arah dengan alasan, lalu iterasi dengan feedback *(kamu, lalu Claude Code)*
+- [x] 3.5 Catat font, type scale, palet, gambar, dan icon dari arah yang dipilih, lalu audit *(Claude Code, lalu kamu)*
+- [x] 3.6 Cek kontras setiap pasangan warna dan catat yang lolos *(kamu)*
+- [x] 3.7 Laporan pekan ini dengan `/laporan` *(kamu dan Claude Code)*
 
 ### Pekan 4 · Spacing dan design token
-- [ ] 4.1 Tulis spacing scale dan aturan Button dan Input *(kamu)*
+- [ ] 4.1 Tulis spacing scale, ukuran icon, dan aturan Button dan Input *(kamu)*
 - [ ] 4.2 Pindahkan nilai yang berulang ke `tokens.css` *(Claude Code)*
 - [ ] 4.3 Buat Button dan Input dari token, pakai di semua halaman website *(Claude Code)*
 - [ ] 4.4 Putuskan nasib setiap nilai lepas di luar token *(kamu)*
@@ -145,7 +149,7 @@ Setiap langkah punya panduan di `langkah/pekan-N.md` dengan nomor yang sama: ken
 - [ ] 5.1 Tulis sisa feedback pekan 1–4 yang dikerjakan dan alasannya *(kamu)*
 - [ ] 5.2 Kerjakan feedback itu di website *(Claude Code)*
 - [ ] 5.3 Tulis rencana kelima layar web app, termasuk kondisi layarnya *(kamu)*
-- [ ] 5.4 Bangun happy path onboarding, beranda user, dan layar inti produk dari token dan component website *(Claude Code)*
+- [ ] 5.4 Bangun happy path onboarding, beranda user, dan layar inti produk dari token dan component website, dengan dua susunan untuk layar inti produk *(Claude Code, lalu kamu)*
 - [ ] 5.5 Siapkan penjelasan untuk Review fase 1 *(kamu)*
 - [ ] 5.6 Laporan pekan ini dengan `/laporan` *(kamu dan Claude Code)*
 
@@ -236,10 +240,14 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 
 ### Aturan mode high fidelity
 
-- Pakai type scale dan palet di bagian 5.
+- Saat membangun dua arah design (langkah 3.3), kamu yang mengusulkan font, type scale, palet, gambar, icon, dan layout dari arah di bagian 5. Setelah satu arah dipilih dan dicatat (3.5), pakai keputusan di bagian 5.
+- Kotak placeholder dari wireframe tidak tersisa: diganti gambar atau icon yang menjawab kebutuhan user, atau dihapus.
+- Satu icon set per arah, ditanam sebagai SVG. Icon tanpa teks di sebelahnya diberi label untuk screen reader.
+- Gambar dibuat Claude Code (SVG, atau tampilan produk dari HTML dan CSS dengan data di `data/`), atau foto bebas pakai yang dipilih peserta dan disimpan di repo. Sebelum layar web app ada di pekan 5, tampilan produk di website digambar dari data contoh; setelah itu boleh diganti tangkapan layar prototype.
+- Gambar yang membawa informasi diberi `alt` yang menjelaskan isinya; gambar hiasan diberi `alt=""`.
 - Mulai pekan 4: hanya nilai dari `tokens.css`. Tidak ada hex, px, atau ukuran lepas di luar token.
-- Struktur dari wireframe tetap dipakai. Jangan menambah atau memindah section tanpa diminta.
-- Layar web app dibangun dari rencananya di bagian 4, hanya dengan token dan component di bagian 6. Kalau layar butuh nilai atau component baru, tanyakan dulu ke peserta.
+- Struktur dari wireframe adalah titik awal, bukan kunci. Saat membangun arah design, atau saat peserta meminta perbaikan umum, kamu boleh mengubah layout dan susunan section kalau alasannya dari arah peserta, M1–M3, atau aksi utama. Halaman dan isinya tetap di dalam brief dan `data/`. Sebut setiap perubahan struktur dan alasannya, supaya peserta bisa menilainya.
+- Layar web app dibangun dari rencananya di bagian 4, hanya dengan token dan component di bagian 6. Kalau layar butuh nilai atau component baru, usulkan satu dengan alasannya, lalu tanya peserta.
 
 ## 4. Halaman dan section (website pekan 1–2, web app pekan 5)
 
@@ -324,6 +332,19 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 
 ## 5. Typography dan warna (pekan 3)
 
+**Dua arah design** (langkah 3.1, kamu yang menulis):
+
+- **Arah 1:** rasa [..], titik berangkat [pertanyaan atau asumsi bisnis], referensi [produk dan bagian yang diambil]
+- **Arah 2:** rasa [..], titik berangkat [..], referensi [..]
+- **Yang perlu dilihat user:** [halaman › section → apa yang harus terlihat supaya paham atau percaya, menjawab M1–M3]
+
+**Pilihan dan iterasi** (langkah 3.4, kamu yang menulis):
+
+- **Arah yang dipilih:** [arah], karena [prinsip]; arah lain kurang efektif karena [..]
+- **Feedback ke Claude Code:** [yang terlihat salah dan rasa yang diinginkan → apa yang berubah]
+
+**Keputusan visual** (langkah 3.5, dicatat Claude Code dari arah yang dipilih, alasannya kamu periksa):
+
 - **Font:** Poppins, karena dinilai flexible dan dapat terbaca dengan jelas
 - **Type scale:** (ukuran / line-height, dalam px)
 
@@ -339,6 +360,7 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 
 - **Palet:** latar #F4F3EE, teks #111110, aksen #B5FF00 untuk energi dan aksi utama, sukses #2E7D32, error #C0392B
   - **Warna pendukung:** teks keterangan #595958 (paragraf pembuka, jabatan, deskripsi, rating), garis kartu dan pemisah #CCCBC7, placeholder foto #E2E1DD, garis input #868582, latar kartu #FFFFFF, hover teks dan garis di latar terang #4F7000. Hitam #111110 juga jadi latar section tegas (Hero, kotak ajakan, footer), dengan teks #F4F3EE dan hijau #B5FF00 di atasnya.
+- **Gambar dan icon:** [icon set dan gaya, jenis gambar, dan alasannya]
 - **Pasangan warna yang lolos kontras:**
 
   | Pasangan | Teks | Latar | Rasio | Lolos |
@@ -358,6 +380,7 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 
 - Token ada di `tokens.css`. Aturan: semua warna, ukuran, spacing, dan radius lewat token.
 - **Spacing scale:** []
+- **Icon:** [ukuran untuk peran apa, jarak ke teks, icon tanpa teks punya label dan target sentuh minimal 44px]
 - **Button:** [varian, ukuran, fokus terlihat, target sentuh minimal 44px]
 - **Input:** [label, hint, error, fokus]
 
@@ -389,8 +412,8 @@ Prototype menunjukkan perjalanan user lengkap, bukan hanya tampilan ideal: onboa
 
 ## 10. Aturan untuk Claude Code
 
-- Bangun halaman dari rencananya di bagian 4. Wireframe dan penerapan gaya dikerjakan per halaman utuh; perbaikan dikerjakan per section, hanya section yang diminta.
-- Jangan menambah section, halaman, atau fitur atas inisiatifmu sendiri. Kalau peserta meminta menambah, mengubah, atau menghapus section, CTA, atau elemen lain, kerjakan. Boleh satu clue (misalnya bersaing dengan aksi utama, atau isinya tidak ada di `data/`), tapi jangan mencegah.
+- Bangun halaman dari rencananya di bagian 4. Wireframe dan arah design dikerjakan per halaman utuh; perbaikan dikerjakan sesuai permintaan: satu section, atau seluruh halaman kalau peserta meminta perbaikan umum.
+- Jangan menambah halaman atau fitur atas inisiatifmu sendiri. Mengubah layout atau susunan section boleh saat membangun arah design atau saat peserta meminta perbaikan umum, selama isinya dari brief dan `data/` (lihat Aturan mode high fidelity). Kalau peserta meminta menambah, mengubah, atau menghapus section, CTA, atau elemen lain, kerjakan. Boleh satu clue (misalnya bersaing dengan aksi utama, atau isinya tidak ada di `data/`), tapi jangan mencegah.
 - **Header dan footer di setiap halaman website.** Header berisi nama produk dan navigasi ke halaman website yang sudah dibangun. Footer berisi nama produk, link ke halaman yang sama, dan satu baris penutup yang ramah. Keduanya bukan section: peserta tidak perlu menulisnya di rencana halaman, dan tidak ada tombol di dalamnya yang bersaing dengan aksi utama. Jangan membuat link ke halaman yang belum dibangun atau di luar scope (misalnya Tentang, Blog, Karier, Kebijakan privasi). Web app tidak memakai footer seperti website; navigasinya diputuskan peserta di rencana layar pekan 5.
 - **Copy kamu yang menulis.** Judul, subjudul, label tombol, pesan, dan teks pendek lain ditulis Claude Code dari brief, `data/`, dan tujuan section di rencana peserta. Tulis seperti produk sungguhan: natural, jujur, dan sesuai user di brief, tanpa janji berlebihan atau situasi yang dibuat-buat (misalnya "besok demo, latihan malam ini"). Fakta tetap dari `data/` dan brief: jangan mengarang angka, testimoni, fitur, atau klaim. Peserta tidak wajib menulis copy, tapi **boleh mengubah copy sebebasnya**, kapan saja. Kalau peserta menulis atau mengganti copy, pakai kalimatnya apa adanya. Kamu boleh memberi satu clue kalau perlu (misalnya terdengar kaku, terlalu panjang, atau tidak sesuai fakta di `data/`), tapi jangan mencegah, menolak, atau menulis ulang tanpa diminta: keputusannya di peserta. Yang dinilai keputusan isi, urutan, dan hierarchy, bukan kalimatnya. Semua copy mengikuti **Gaya copy** di bawah.
 - Kondisi tidak ideal disimulasikan, karena tidak ada backend: setiap layar menerima `?state=loading`, `?state=kosong`, `?state=error`, `?state=sebagian`, dan `?state=gagal` (aksi gagal), dan loading memakai jeda buatan yang singkat. Tanpa parameter, layar menampilkan kondisi ideal.

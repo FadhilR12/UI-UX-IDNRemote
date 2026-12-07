@@ -15,8 +15,8 @@ Tidak ada materi baru. Sisa feedback pekan 1–4 dirapikan di website, lalu web 
 
 ## 5.2 · Kerjakan feedback *(Claude Code)*
 
-- **Yang kamu lakukan:** ketik `/lanjut`. Kalau feedback-nya soal struktur atau gaya, perbaiki dulu rencana atau keputusan di `CLAUDE.md`, lalu Claude Code membangunnya.
-- **Cukup kalau:** perubahan di halaman sesuai dengan yang tertulis di `CLAUDE.md`.
+- **Yang kamu lakukan:** ketik `/lanjut`. Untuk feedback soal struktur atau gaya, kamu boleh langsung meminta Claude Code memperbaikinya: sebut masalah yang terlihat dan rasa yang diinginkan. Setelah hasilnya pas, keputusan di `CLAUDE.md` ikut diperbarui.
+- **Cukup kalau:** perubahan di halaman dan keputusan di `CLAUDE.md` sama.
 
 ## 5.3 · Rencana layar web app *(kamu)*
 
@@ -36,10 +36,16 @@ Tidak ada materi baru. Sisa feedback pekan 1–4 dirapikan di website, lalu web 
 - **Masuk ke:** `CLAUDE.md` › bagian **4. Halaman dan section** › P2 · Web app, satu blok per layar.
 - **Cukup kalau:** kelima layar punya tugas user, satu aksi utama, dan kondisi layarnya, dan setiap layar tersambung ke flow kuncinya.
 
-## 5.4 · Bangun tiga layar pertama *(Claude Code)*
+## 5.4 · Bangun tiga layar pertama *(Claude Code, lalu kamu)*
 
-- **Yang kamu lakukan:** ketik `/lanjut`. Claude Code membangun onboarding, beranda user, dan layar inti produk, masing-masing sebagai satu layar utuh dari rencanamu, hanya dengan token dan component dari website. Untuk sekarang hanya happy path: kondisi ideal. Nilai sebagai satu layar dulu, seperti di website, lalu cek di lebar 360 px dan desktop.
-- **Cukup kalau:** tidak ada nilai di luar `tokens.css`, kalau layar butuh nilai atau component baru kamu yang memutuskan dengan alasan, dan urutan prioritas sama di HP dan desktop.
+- **Yang kamu lakukan:** ketik `/lanjut`. Claude Code membangun onboarding, beranda user, dan layar inti produk, masing-masing sebagai satu layar utuh dari rencanamu, hanya dengan token dan component dari website. Untuk layar inti produk, Claude Code membuat **dua susunan layout** dengan token yang sama. Pilih satu dan tulis alasannya, lalu beri feedback seperti di 3.4 sampai pas. Untuk sekarang hanya happy path: kondisi ideal. Cek di lebar 360 px dan desktop.
+- **Template:**
+  ```
+  Pilihan: susunan [1/2] untuk [layar], karena [prinsip]; susunan lain kurang efektif karena [..]
+  Feedback: [yang terlihat salah dan rasa yang diinginkan] → [apa yang berubah]
+  ```
+- **Masuk ke:** dicatat di log pekan ini.
+- **Cukup kalau:** pilihan susunan punya alasan, tidak ada nilai di luar `tokens.css`, kalau layar butuh nilai atau component baru kamu yang memutuskan dengan alasan, dan urutan prioritas sama di HP dan desktop.
 
 ## 5.5 · Penjelasan untuk Review fase 1 *(kamu)*
 

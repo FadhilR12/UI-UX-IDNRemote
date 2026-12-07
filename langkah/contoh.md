@@ -62,16 +62,23 @@ Contoh pekan 1 diberi nomor yang sama dengan pertanyaan di `langkah/pekan-1.md`.
 
 ## Pekan 3
 
-### 3.1 · Font, type scale, dan palet
+### 3.1 · Dua arah design
+- **Arah 1:** rasa tenang, rapi, dewasa; titik berangkat "apa yang membuat orang yakin tanamannya tidak mati lagi?"; referensi hero Linear (satu kalimat, satu tampilan produk) dan kartu langkah di Notion Calendar.
+- **Arah 2:** rasa segar, ringan, hangat; titik berangkat "kalau Kebunku aplikasi baru (asumsi), yang meyakinkan adalah betapa mudahnya mulai"; referensi onboarding Duolingo (satu langkah per layar) dan foto produk di Ikea.
+- **Yang perlu dilihat user:** Beranda › hero → aplikasinya seperti apa, menjawab M1 · Beranda › tiga langkah → langkahnya setara dan pendek, menjawab M2 · Beranda › testimoni → foto dihapus, cukup nama dan kota, karena foto orang tidak menambah kepercayaan di sini.
+
+### 3.4 · Pilih, lalu iterasi
+- **Pilihan:** arah 1, karena hero langsung menjawab "aplikasinya seperti apa" (M1) dan tombol daftar paling kontras di layar pertama (hierarchy); arah 2 kurang efektif karena foto tanaman besarnya menarik perhatian dari tombol daftar. Dari arah 2 aku ambil kartu tiga langkahnya, karena lebih mudah dipindai.
+- **Feedback:** "kartu tanaman terasa sesak dan nama tanamannya tenggelam" → jarak dalam kartu dilebarkan dan nama tanaman lebih tebal dari jadwal siram · "kenapa harga ada di section kedua?" → harga turun setelah tiga langkah, karena pengunjung perlu paham cara kerjanya dulu.
+
+### 3.5 · Catat keputusan dan audit
 - **Font:** Inter, karena netral dan jelas di layar kecil saat dibaca sambil berjalan.
 - **Type scale:** judul 32/40, subjudul 20/28, body 16/24, label 12/16.
 - **Palet:** latar #F7F8F5, teks #1C211D, aksen #2F6B3F untuk aksi utama, sukses #2F6B3F, error #B3261E.
+- **Gambar dan icon:** Phosphor gaya garis; gambar berupa tampilan layar dari data contoh, karena menjawab "aplikasinya seperti apa".
+- **Audit:** 7 ukuran font, 9 warna; di luar scale: 18px dan 14px di kartu harga; icon di luar set: icon panah di footer.
 
-### 3.4 · Polish dan audit
-- **Polish:** kartu tanaman, karena nama tanaman dan jadwal siram sama tebal (hierarchy).
-- **Audit:** 7 ukuran font, 9 warna; di luar scale: 18px dan 14px di kartu harga.
-
-### 3.5 · Cek kontras
+### 3.6 · Cek kontras
 | Teks | Latar | Rasio | Lolos |
 |---|---|---|---|
 | #1C211D | #F7F8F5 | 15:1 | ya |
@@ -79,8 +86,9 @@ Contoh pekan 1 diberi nomor yang sama dengan pertanyaan di `langkah/pekan-1.md`.
 
 ## Pekan 4
 
-### 4.1 · Spacing scale, Button, dan Input
+### 4.1 · Spacing scale, ukuran icon, Button, dan Input
 - **Spacing scale:** 4, 8, 12, 16, 24, 32, 48; 8 untuk jarak dalam grup, 24 untuk jarak antar grup.
+- **Icon:** 16 di samping teks kecil, 20 di tombol, 24 di kartu langkah; jarak ke teks 8; tombol icon tanpa teks punya label dan target sentuh 48px.
 - **Button:** primary dan sekunder, tinggi 48px, hover sedikit lebih gelap, fokus garis 2px aksen dengan jarak 2px, disabled abu-abu tanpa hover, target sentuh 48px.
 - **Input:** label di atas, hint di bawah input, error merah di bawah input dengan icon, fokus garis aksen, disabled berlatar abu-abu.
 
@@ -99,6 +107,10 @@ Contoh pekan 1 diberi nomor yang sama dengan pertanyaan di `langkah/pekan-1.md`.
 - **Satu aksi utama:** Tandai sudah disiram.
 - **Urutan section:** 1. Perlu disiram hari ini · menjawab M2 → 2. Semua tanaman · menjawab M3
 - **Kondisi layar:** kosong untuk user baru, semua sudah disiram.
+
+### 5.4 · Dua susunan layar inti produk
+- **Pilihan:** susunan 1 untuk Beranda user, karena tanaman yang perlu disiram hari ini ada di atas sebagai daftar dengan tombol di setiap baris, jadi tugas utamanya selesai tanpa membuka detail; susunan 2 kurang efektif karena kalender minggu ini di atas mendorong daftar hari ini ke bawah layar HP.
+- **Feedback:** "tombol Tandai sudah disiram terasa berat, satu layar penuh tombol hijau" → tombol jadi sekunder bergaris, yang hijau hanya centang setelah ditekan.
 
 ### 5.5 · Penjelasan untuk Review fase 1
 - **Yang berubah di website:** hero lebih fokus, FAQ menjadi link.
