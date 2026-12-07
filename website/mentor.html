@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daftar mentor · Mentorku</title>
+  <meta name="description" content="Delapan mentor praktisi di enam bidang soft skill. Cari yang paling pas sama target kariermu.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -11,15 +12,32 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+
   <header class="site-header">
-    <div class="container">
+    <div class="container header-row">
       <a class="logo" href="index.html">Mentorku</a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
-        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
       <div class="nav-backdrop" hidden></div>
       <nav class="nav" id="nav-menu" aria-label="Navigasi utama">
-        <button type="button" class="nav-close" aria-label="Tutup menu">✕</button>
+        <button type="button" class="nav-close" aria-label="Tutup menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
         <ul>
           <li><a href="index.html">Beranda</a></li>
           <li><a href="mentor.html" aria-current="page">Daftar mentor</a></li>
@@ -29,23 +47,23 @@
     </div>
   </header>
 
-  <main>
-    <!-- 1. Pencarian mentor: kolom topik + chip bidang (ref. Categories skillex) · M1 -->
-    <section class="section" aria-labelledby="cari-title">
+  <main id="main">
+    <!-- 1. Pencarian mentor: kolom besar seperti prompt (ref. Wanaka) + chip bidang · M1 -->
+    <section class="page-top" aria-labelledby="cari-title">
       <div class="container">
         <div class="section-head">
-          <p class="about-kicker">Pilih mentormu</p>
-          <h1 id="cari-title" class="title-lines"><span>Cari mentor yang pas</span> <span>buat targetmu</span></h1>
-          <p class="lead">Pilih bidang yang mau kamu latih, atau ketik topiknya. Misalnya "tech lead" atau "interview".</p>
+          <h1 id="cari-title" class="enter" style="--d:0">Cari mentor yang pas buat targetmu.</h1>
+          <p class="lead enter" style="--d:1">Pilih bidang yang mau kamu latih, atau ketik topiknya. Misalnya "tech lead" atau "interview".</p>
         </div>
 
-        <form class="search" role="search" id="search-form">
-          <div class="field">
-            <label for="q">Topik atau nama mentor</label>
+        <form class="search-box enter" style="--d:2" role="search" id="search-form">
+          <label class="target-label" for="q">Topik atau nama mentor</label>
+          <div class="target-row">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
             <input id="q" name="q" type="search" placeholder="Contoh: negosiasi gaji" autocomplete="off">
           </div>
           <fieldset class="chips">
-            <legend>Bidang</legend>
+            <legend class="sr-only">Bidang</legend>
             <label class="chip"><input type="radio" name="bidang" value="" checked><span>Semua bidang</span></label>
             <label class="chip"><input type="radio" name="bidang" value="Interview"><span>Interview</span></label>
             <label class="chip"><input type="radio" name="bidang" value="CV dan portofolio"><span>CV dan portofolio</span></label>
@@ -55,14 +73,16 @@
             <label class="chip"><input type="radio" name="bidang" value="Memimpin tim"><span>Memimpin tim</span></label>
           </fieldset>
         </form>
+      </div>
+    </section>
 
-        <!-- 2. List mentor: semua mentor beserta detailnya dan tombol Pesan sesi · M1, M3 -->
-        <div class="mentor-wrap">
-          <h2 class="result-count" id="result-count" aria-live="polite">8 mentor</h2>
-          <ul class="grid grid-2 plain-list" id="mentor-list" aria-labelledby="result-count"></ul>
-        </div>
+    <!-- 2. List mentor: kartu yang bisa diklik (ref. OLX), detail langsung di kartu · M1, M3 -->
+    <section class="section section-tight" aria-labelledby="result-count">
+      <div class="container">
+        <h2 class="result-count" id="result-count" aria-live="polite">8 mentor</h2>
+        <ul class="mentor-grid plain-list" id="mentor-list" aria-labelledby="result-count"></ul>
         <div class="empty" id="empty" hidden>
-          <p><strong>Belum ada mentor yang cocok dengan pencarianmu.</strong></p>
+          <p class="empty-title">Belum ada mentor yang cocok dengan pencarianmu.</p>
           <p class="muted">Coba kata lain, atau pilih "Semua bidang".</p>
           <button type="button" class="btn btn-secondary" id="reset">Lihat semua mentor</button>
         </div>
@@ -71,9 +91,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-row">
       <a class="logo" href="index.html">Mentorku</a>
-      <ul>
+      <ul class="plain-list footer-links">
         <li><a href="index.html">Beranda</a></li>
         <li><a href="mentor.html">Daftar mentor</a></li>
         <li><a href="harga.html">Harga</a></li>
@@ -81,7 +101,6 @@
       <p class="muted">Langkah karier berikutnya terasa lebih ringan kalau ada yang menemani.</p>
     </div>
   </footer>
-
   <script src="mentor.js"></script>
   <script src="nav.js"></script>
 </body>

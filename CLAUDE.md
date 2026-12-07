@@ -277,6 +277,14 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 - **Revisi fasilitator 1 (pilihan 1C, 2A):** foto mentor dan user berupa potret grayscale yang diberi warna aksen (diganti di revisi peserta); batas section lewat ritme latar
 - **Revisi peserta:** foto mentor dan user berwarna asli dan formal (foto Bidang tetap grayscale dan hijau saat hover); tombol panah Hero dan Bidang diganti swipe dengan titik penanda di tengah
 - **Revisi fasilitator 2 (pilihan 1A dan C, 2A):** Bidang jadi section hitam penuh (Hero hitam, About terang, Bidang hitam, Cerita user terang dengan kartu ajakan hitam), whitespace antar section lebih lega dan garis tebal di awal tiap section; pembanding di About dibuat tegas: Kalau sendirian redup dengan tanda ✕, Kalau bareng mentor kartu hitam dengan ✓ hijau
+- **Redesign "meja sesi" (revisi peserta, 7 Desember; referensi wanaka.app, miro.com, heroui.com; font dan warna tetap):** urutan section sekarang:
+  1. Hero tanpa carousel: judul, tombol Pesan sesi pertamamu, deret avatar ke Daftar mentor, kolom "Mau latihan apa?" dengan chip bidang yang membuka Daftar mentor dengan filter terpilih (ref. Wanaka). Kanan: bingkai video call Hendra dengan kartu jadwal (3 Desember, 15:00 WIB, 45 menit) dan catatan Nadia dari `data/user.json` · menjawab M1, M3, aksi utama
+  2. Strip angka (baru, ref. Miro): 8 mentor, 6 bidang, 1.102 sesi, rating 4,5–4,9 dari `data/mentors.json` · menjawab M3
+  3. About: manifesto menempel di kiri, kontras ✕ dan ✓ di kanan
+  4. Satu sesi (baru, ref. HeroUI): tiga tampilan produk berurutan, pilih jam WIB, video call 45 menit, catatan mentor · menjawab M2
+  5. Bidang: section hitam, grid bento dengan avatar dan jumlah mentor per bidang; di HP baris bertumpuk tanpa swipe · menjawab M1, M2
+  6. Cerita User dan kartu ajakan hitam (tetap)
+- **Di HP (revisi peserta, 7 Desember):** konten dipangkas tanpa menghilangkan konteks: chip bidang dan catatan di Hero, paragraf About dan poin ketiga kontras, kalimat penjelas Satu sesi, kalimat pembuka dan kalimat tile Bidang, serta paragraf dan benefit kartu ajakan disembunyikan. Ketiga testimoni tetap tampil.
 
 #### Daftar mentor
 
@@ -286,6 +294,7 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 - **Urutan section:**
   1. Pencarian mentor: pengunjung memasukkan kriteria untuk menemukan mentor yang dicari, dengan pilihan bidang berupa chip yang bisa diklik (referensi: section Categories di skillex.webflow.io) · menjawab M1 dan M2
   2. List mentor: menampilkan semua mentor beserta detailnya langsung di list (tanpa popup), dengan tombol Pesan sesi di setiap mentor. Pesan sesi berupa kartu yang bisa diklik (tanpa tombol terlihat, referensi: OLX), dengan panah ↗ di kartu khusus di HP; di HP foto mentor jadi kotak kecil di samping nama · menjawab M1, M3
+- **Redesign (revisi peserta, 7 Desember):** pencarian jadi kolom besar dengan icon dan chip di dalamnya, dan bisa dibuka dari Beranda dengan topik terisi. Kartu mentor dengan foto lebih besar dan rating berbintang; isi kartu yang bersebelahan sejajar mengikuti kartu tertinggi (nama, ringkasan, topik, angka). Di HP topik disembunyikan karena ringkasan sudah menjelaskannya.
 
 **Section: List mentor** (langkah 2.5)
 - Tujuan: Pengunjung dapat mencari mentor yang sesuai dengan kriteria dan menampilkan semua mentor beserta detailnya sebagai default
@@ -302,6 +311,7 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 - **Urutan section:**
   1. Benefit: menunjukkan apa saja yang didapat dari sesi · menjawab M2
   2. Harga: menampilkan dua pilihan, coba 1 sesi dan Paket 4 sesi. 1 sesi tampil paling menonjol, Paket 4 sesi tetap terlihat dengan label rekomendasi. Tombol Daftar dan coba 1 sesi disatukan di kartu Per sesi (section Ajakan untuk mencoba dihapus), dan kartu Paket 4 sesi punya tombol sekunder bergaris supaya paket tetap bisa dipilih tanpa bersaing dengan 1 sesi. Kedua kartu sama tinggi dan selebar halaman, rata kiri dengan judul seperti section lain · menjawab M2, aksi utama
+  3. FAQ (baru, revisi peserta 7 Desember, ref. Wanaka): lima pertanyaan dari `data/faq.json` yang bisa dibuka-tutup, setelah kotak harga, untuk menjawab keraguan terakhir sebelum Daftar · menjawab M2
 
 **Section: [nama, misalnya Hero]** (diisi saat section ini diperbaiki)
 - Tujuan: [apa yang harus dipahami atau dilakukan user di section ini]
@@ -340,8 +350,12 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 
 **Pilihan dan iterasi** (langkah 3.4, kamu yang menulis):
 
-- **Arah yang dipilih:** [arah], karena [prinsip]; arah lain kurang efektif karena [..]
-- **Feedback ke Claude Code:** [yang terlihat salah dan rasa yang diinginkan → apa yang berubah]
+- **Arah yang dipilih:** "meja sesi" (7 Desember): website menunjukkan isi satu sesi lewat tampilan produk dari data (jadwal WIB, video call, catatan mentor), dengan referensi wanaka.app (kolom target dan chip, FAQ), miro.com (strip angka), dan heroui.com (tampilan produk); font dan warna tetap. Dipilih karena Hero cukup menampilkan satu mentor, jadi lebih sederhana dan pengunjung tidak perlu repot, sekaligus menambah kesan similarity dengan tampilan section lainnya; arah sebelumnya (Hero carousel) kurang efektif karena pengunjung harus swipe dulu untuk melihat semua mentor.
+- **Feedback ke Claude Code:**
+  - "web yang dihasilkan tidak terlalu generic ... Tolong tetap samakan font, warna" → Hero tanpa carousel dengan bingkai video call dan kartu dari data, strip angka, section Satu sesi, Bidang bento, FAQ di Harga, satu icon set SVG, `style.css` ditulis ulang
+  - "di hp masih ramai tolong di cut content yang ada di hp tapi tetap mempertahankan context nya" → penjelas yang sudah diwakili elemen lain disembunyikan di HP, Beranda dari 10 ke 7 layar
+  - "di daftar mentor masih ada beberapa yang tidak pas cardnya tolong disesuaikan dengan max nya saja" → isi kartu yang bersebelahan sejajar mengikuti kartu tertinggi
+  - "untuk di hp untuk testimoni nya tidak usah di cut biarkan seperti awal saja" → ketiga testimoni tampil lagi di HP
 
 **Keputusan visual** (langkah 3.5, dicatat Claude Code dari arah yang dipilih, alasannya kamu periksa):
 
@@ -360,7 +374,7 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 
 - **Palet:** latar #F4F3EE, teks #111110, aksen #B5FF00 untuk energi dan aksi utama, sukses #2E7D32, error #C0392B
   - **Warna pendukung:** teks keterangan #595958 (paragraf pembuka, jabatan, deskripsi, rating), garis kartu dan pemisah #CCCBC7, placeholder foto #E2E1DD, garis input #868582, latar kartu #FFFFFF, hover teks dan garis di latar terang #4F7000. Hitam #111110 juga jadi latar section tegas (Hero, kotak ajakan, footer), dengan teks #F4F3EE dan hijau #B5FF00 di atasnya.
-- **Gambar dan icon:** [icon set dan gaya, jenis gambar, dan alasannya]
+- **Gambar dan icon:** satu icon set, Lucide (garis, lisensi ISC), ditanam sebagai sprite SVG; icon tanpa teks diberi label untuk screen reader, icon hiasan disembunyikan. Foto mentor dan user berwarna asli dan formal, foto Bidang grayscale yang berwarna saat hover (foto pengganti dari Unsplash, daftarnya di `website/img/CREDITS.md`). Tampilan produk (jadwal WIB, video call, catatan mentor) dibangun dari HTML dan CSS dengan data contoh, karena menunjukkan isi satu sesi (M2) langsung, bukan lewat ilustrasi. Tidak ada kotak placeholder abu-abu yang tersisa
 - **Pasangan warna yang lolos kontras:**
 
   | Pasangan | Teks | Latar | Rasio | Lolos |

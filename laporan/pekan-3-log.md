@@ -401,3 +401,45 @@
 - **Yang dikerjakan:** laporan/pekan-3.md ditambah revisi setelah feedback fasilitator di keempat bagian (refleksi tetap); commit dan push. File: laporan/pekan-3.md.
 - **Tanggapan peserta:** menunggu
 - **Feedback `/cek`:** - · tercentang: ya (sudah dari sebelumnya)
+
+### 2026-11-26 · Revisi peserta: panah ↗ di kartu Daftar mentor
+- **Permintaan:** "btw twin aku rollback lagi semuanya, nah buat di daftar mentor kyknya pindahin si logo url nya ke ujung dalem atas card aja deh"
+- **Yang dikerjakan:** perubahan jarak dari eksperimen dibatalkan peserta sendiri; panah ↗ di kartu mentor dipindah dari foto ke pojok kanan atas di dalam kartu (tampil di HP, seperti sebelumnya). File: website/mentor.js.
+- **Tanggapan peserta:** menunggu
+- **Feedback `/cek`:** - · tercentang: -
+
+### 2026-12-07 · Redesign website (perbaikan umum, setelah pekan 3)
+- **Permintaan:** "coba gunakan skill /design-taste-frontend dan /frontend-design:frontend-design untuk melakukan banyak perubahan pada tampilan web sehingga web yang dihasilkan tidak terlalu generic ... Tolong tetap samakan font, warna" (referensi: wanaka.app, miro.com, heroui.com)
+- **Yang dikerjakan:** arah "meja sesi": Hero tanpa carousel (bingkai video call Hendra + kartu jadwal dan catatan dari user.json, kolom target dan chip bidang ke Daftar mentor), strip angka dari mentors.json, section baru Satu sesi (mock pilih slot, video call 45 menit, catatan mentor), Bidang jadi grid bento dengan avatar mentor per bidang, kartu mentor baru, FAQ dari faq.json di Harga, satu icon set Lucide (SVG), style.css ditulis ulang, carousel.js dihapus, mentor.js mendukung ?q=. Poppins, type scale, dan palet bagian 5 tetap. File: website/index.html, mentor.html, harga.html, mentor.js, style.css, carousel.js (dihapus).
+- **Tanggapan peserta:** diterima dengan revisi: di HP masih ramai, dan isi kartu Daftar mentor tidak sejajar (lihat entri berikutnya)
+- **Feedback `/cek`:** - · tercentang: -
+
+### 2026-12-07 · Redesign website: pangkas konten HP dan sejajarkan kartu mentor
+- **Permintaan:** "di hp masih ramai tolong di cut content yang ada di hp tapi tetap mempertahankan context nya, di daftar mentor masih ada beberapa yang tidak pas cardnya tolong disesuaikan dengan max nya saja (ex. fajar dan citra memiliki tinggi isi card yang berbeda),"
+- **Yang dikerjakan:** di HP (Beranda turun dari 10 ke 7 layar) disembunyikan: chip bidang dan catatan di Hero, paragraf About dan poin ketiga kontras, kalimat penjelas Satu sesi, lead dan kalimat tile Bidang, dua kutipan kecil, daftar benefit kartu ajakan, dan topik di kartu mentor; judul, tombol, dan satu bukti per section tetap. Kartu Daftar mentor di desktop memakai subgrid: nama, ringkasan, topik, dan angka sejajar dengan kartu tertinggi di barisnya, foto mengisi tinggi kartu. File: website/style.css.
+- **Tanggapan peserta:** diterima, kecuali testimoni di HP: minta dikembalikan seperti awal (entri berikutnya)
+- **Feedback `/cek`:** - · tercentang: -
+
+### 2026-12-07 · Testimoni di HP dikembalikan
+- **Permintaan:** "untuk di hp untuk testimoni nya tidak usah di cut biarkan seperti awal saja"
+- **Yang dikerjakan:** aturan yang menyembunyikan dua kutipan kecil di HP dihapus; ketiga testimoni tampil lagi. File: website/style.css.
+- **Tanggapan peserta:** menunggu
+- **Feedback `/cek`:** - · tercentang: -
+
+### 2026-12-07 · Pilihan dan iterasi: dokumen diperbarui
+- **Permintaan:** "tolong perbarui semuanya dan ini merupakan pilihan dan iterasi"
+- **Yang dikerjakan:** CLAUDE.md bagian 4 (redesign Beranda, Daftar mentor, FAQ Harga, aturan HP sebagai revisi peserta), bagian 5 "Pilihan dan iterasi" (arah dan empat feedback dikutip; alasan "karena [prinsip]" dibiarkan untuk peserta) dan "Gambar dan icon"; laporan/pekan-3.md ditambah blok redesign di Keputusan design, Cara mengarahkan, dan Feedback (refleksi tetap). File: CLAUDE.md, laporan/pekan-3.md.
+- **Tanggapan peserta:** menunggu
+- **Feedback `/cek`:** - · tercentang: -
+
+### 2026-12-07 · Review gestalt dan perbaikan
+- **Permintaan:** "tolong cek apakah prinsip gestalt sudah di aplikasikan dengan baik pada tampilan ini, tolong berikan aku review jujur dan tolong berikan perbaikan jika masih belum"
+- **Yang dikerjakan:** review per prinsip dari screenshot desktop dan HP; tiga perbaikan: jumlah mentor di tile Bidang sejajar di dasar tile (continuity), kutipan Dimas dan namanya dikelompokkan dengan tanda kutip Lucide di atas (proximity), di HP judul langkah Satu sesi pindah ke atas mock dan jarak antar langkah dilebarkan (proximity). Dicatat tanpa diubah: hijau dipakai juga untuk label bidang yang tidak bisa diklik (similarity). File: website/style.css, website/index.html (dan sprite icon di mentor.html, harga.html).
+- **Tanggapan peserta:** menunggu
+- **Feedback `/cek`:** - · tercentang: -
+
+### 2026-12-07 · Pilihan dan iterasi: alasan arah, commit dan push
+- **Permintaan:** "sebenarnya arah arah carrousel diubah karena user harus swipe untuk melihat semua jadi kita hilangkan saja dengan menambahkan satu mentor sehingga tidak terlalu ribet. dan untuk menambah kesan similiarity terhadap tampilan lainnya. Tolong diubah kalimatnya agar lebih halus lalu commit dan push"
+- **Yang dikerjakan:** alasan peserta diperhalus atas permintaannya dan dimasukkan ke bagian 5 (Arah yang dipilih); laporan pekan 3 diperbarui; semua perubahan redesign di-commit dan di-push. File: CLAUDE.md, laporan/pekan-3.md.
+- **Tanggapan peserta:** menunggu
+- **Feedback `/cek`:** - · tercentang: -

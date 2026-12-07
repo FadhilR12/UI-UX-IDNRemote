@@ -25,34 +25,50 @@ function el(tag, props = {}, children = []) {
   return node;
 }
 
+const SVG = 'http://www.w3.org/2000/svg';
+
+// Icon dari sprite Lucide di halaman (satu icon set)
+function icon(id) {
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', 'icon');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(SVG, 'use');
+  use.setAttribute('href', `#${id}`);
+  svg.append(use);
+  return svg;
+}
+
 function card(m) {
-  // Seluruh kartu bisa diklik (stretched link), dengan link teks kecil sebagai penanda aksinya.
-  // Tanpa tulisan yang terlihat: teks link hanya untuk screen reader, area kliknya seluruh kartu.
-  const cta = el('a', { className: 'card-link card-link-hidden', href: `../app/daftar.html?mentor=${m.id}` }, [
+  // Seluruh kartu bisa diklik (stretched link). Teks link hanya untuk screen reader.
+  const cta = el('a', { className: 'card-link', href: `../app/daftar.html?mentor=${m.id}` }, [
     el('span', { className: 'sr-only', textContent: `Pesan sesi dengan ${m.name}` }),
   ]);
 
-  return el('li', { className: 'card mentor-card mentor-card-clickable' }, [
-    el('div', { className: 'mentor-card-top' }, [
-      Object.assign(el('div', { className: 'ph photo ph-photo' }, [
-        el('img', { src: `img/mentor-${m.id}.jpg`, alt: '', loading: 'lazy' }),
-        el('span', { className: 'card-arrow', textContent: '↗' }),
-      ]), { ariaHidden: 'true' }),
-      el('div', {}, [
+  // Panah di pojok kanan atas di dalam kartu, hanya tampil di HP (keputusan peserta)
+  const arrow = el('span', { className: 'card-arrow' }, [icon('i-arrow')]);
+  arrow.setAttribute('aria-hidden', 'true');
+
+  const photo = el('div', { className: 'mentor-photo' }, [
+    el('img', { src: `img/mentor-${m.id}.jpg`, alt: '', loading: 'lazy' }),
+  ]);
+  photo.setAttribute('aria-hidden', 'true');
+
+  return el('li', { className: 'mentor-card' }, [
+    arrow,
+    photo,
+    el('div', { className: 'mentor-body' }, [
+      el('div', { className: 'mentor-head' }, [
         el('h3', { textContent: m.name }),
         el('p', { className: 'muted', textContent: m.title }),
-        el('span', { className: 'tag tag-under-name', textContent: m.field }),
+        el('span', { className: 'tag', textContent: m.field }),
       ]),
-    ]),
-    el('p', { textContent: m.summary }),
-    el('div', {}, [
-      el('p', { className: 'muted', textContent: 'Yang bisa kamu latih:' }),
-      el('ul', { className: 'tags' }, m.topics.map((t) => el('li', { className: 'tag', textContent: t }))),
-    ]),
-    el('ul', { className: 'stats stats-spread' }, [
-      el('li', {}, [el('strong', { textContent: rating(m.rating) }), ' rating']),
-      el('li', {}, [el('strong', { textContent: String(m.sessions) }), ' sesi']),
-      el('li', {}, [el('strong', { textContent: String(m.years) }), ' tahun pengalaman']),
+      el('p', { className: 'mentor-summary', textContent: m.summary }),
+      el('ul', { className: 'topic-list plain-list', ariaLabel: 'Yang bisa kamu latih' }, m.topics.map((t) => el('li', { textContent: t }))),
+      el('ul', { className: 'mentor-stats plain-list' }, [
+        el('li', { className: 'rating' }, [icon('i-star'), el('strong', { textContent: rating(m.rating) }), ' rating']),
+        el('li', {}, [el('strong', { textContent: String(m.sessions) }), ' sesi']),
+        el('li', {}, [el('strong', { textContent: String(m.years) }), ' tahun pengalaman']),
+      ]),
     ]),
     cta,
   ]);
@@ -83,8 +99,11 @@ document.getElementById('reset').addEventListener('click', () => {
   qInput.focus();
 });
 
-// Buka langsung dengan bidang tertentu, misalnya dari Beranda: mentor.html?bidang=Negosiasi
-const preset = new URLSearchParams(location.search).get('bidang');
+// Buka langsung dengan bidang atau topik tertentu dari Beranda: mentor.html?bidang=Negosiasi atau ?q=tech%20lead
+const params = new URLSearchParams(location.search);
+const presetQ = params.get('q');
+if (presetQ) qInput.value = presetQ;
+const preset = params.get('bidang');
 if (preset) {
   const radio = [...form.querySelectorAll('input[name="bidang"]')].find((r) => r.value === preset);
   if (radio) radio.checked = true;

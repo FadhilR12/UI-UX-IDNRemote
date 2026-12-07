@@ -75,6 +75,15 @@ Dikutip dari `CLAUDE.md` bagian 5.
 
 Keputusan tampilan revisi yang belum tertulis di bagian 4 atau 5 (dari log): label "Mau latihan apa" dan panah ↗ di kartu Bidang berwarna hijau, baris kedua judul Bidang tetap putih ("untuk latihannya juga beda kyknya jangan hijau deh"); titik penanda di HP lebih kecil ("penanda swipe nya kecilin aja twin di mobile").
 
+**Redesign "meja sesi", 7 Desember 2026 (pilihan dan iterasi)** (dikutip dari `CLAUDE.md` bagian 4 dan 5):
+
+- "website menunjukkan isi satu sesi lewat tampilan produk dari data (jadwal WIB, video call, catatan mentor), dengan referensi wanaka.app (kolom target dan chip, FAQ), miro.com (strip angka), dan heroui.com (tampilan produk); font dan warna tetap."
+- Beranda: "Hero tanpa carousel", "Strip angka (baru, ref. Miro): 8 mentor, 6 bidang, 1.102 sesi, rating 4,5–4,9", "Satu sesi (baru, ref. HeroUI): tiga tampilan produk berurutan, pilih jam WIB, video call 45 menit, catatan mentor · menjawab M2", "Bidang: section hitam, grid bento dengan avatar dan jumlah mentor per bidang; di HP baris bertumpuk tanpa swipe".
+- Daftar mentor: "isi kartu yang bersebelahan sejajar mengikuti kartu tertinggi (nama, ringkasan, topik, angka)".
+- Harga: "FAQ (baru ...): lima pertanyaan dari `data/faq.json` yang bisa dibuka-tutup, setelah kotak harga".
+- HP: "konten dipangkas tanpa menghilangkan konteks ... Ketiga testimoni tetap tampil."
+- Gambar dan icon: "satu icon set, Lucide (garis, lisensi ISC), ditanam sebagai sprite SVG ... Tidak ada kotak placeholder abu-abu yang tersisa".
+
 ## Cara mengarahkan Claude Code
 
 Permintaan kunci dari log:
@@ -111,6 +120,13 @@ Kapan rencana atau deskripsi diperbaiki dulu dibanding hanya mengulang permintaa
 - Peserta melaporkan masalah dari HP sendiri: "overflow twin buat di hp".
 - Peserta memakai skill design-taste-frontend hanya untuk audit ("audit aja twin"), bukan untuk membangun ulang, lalu memilih temuan yang dibetulkan ("nomor 2 dan 3 saja betulkan twin").
 
+**Redesign "meja sesi", 7 Desember 2026:**
+
+- Peserta lebih dulu mengambil pembaruan starter kit (aturan "Arah dulu, lalu usulan", gambar dan icon), lalu meminta redesign dengan dua skill dan tiga referensi: "coba gunakan skill /design-taste-frontend dan /frontend-design:frontend-design untuk melakukan banyak perubahan pada tampilan web sehingga web yang dihasilkan tidak terlalu generic ... Tolong tetap samakan font, warna".
+- Sebelum dibangun, peserta memilih dari pertanyaan Claude Code: susunan section boleh diubah, carousel Hero diganti tampilan tanpa carousel, dan keempat ide referensi dipakai (kolom target dan chip, strip angka, tampilan produk dari data, FAQ).
+- Iterasi: 3 permintaan setelah hasil pertama: konten HP dipangkas ("di hp masih ramai ... tetap mempertahankan context nya"), kartu Daftar mentor disejajarkan ("disesuaikan dengan max nya saja"), dan testimoni HP dikembalikan ("tidak usah di cut biarkan seperti awal saja").
+- Rencana di bagian 4 dan "Pilihan dan iterasi" di bagian 5 diperbarui setelah iterasi selesai, atas permintaan peserta ("tolong perbarui semuanya dan ini merupakan pilihan dan iterasi").
+
 ## Feedback dan tindak lanjut
 
 - **3.1:** alasan font masih umum ("flexible"); 14px di luar pola kelipatan 4. Ditindaklanjuti di audit 3.4: 14px tetap karena ada di type scale peserta ("Teks kecil 14/20").
@@ -128,6 +144,15 @@ Kapan rencana atau deskripsi diperbaiki dulu dibanding hanya mengulang permintaa
 - **Feedback fasilitator 2 (Loom):** About dan Bidang terlihat seperti satu section, pembanding belum tegas, CTA terakhir perlu lebih besar dengan benefit dan konteks sesi pertama. Ditindaklanjuti: Bidang jadi section hitam penuh dengan whitespace dan garis tebal di awal section, pembanding ✕ dan ✓, kartu ajakan dengan hook, ajakan, dan benefit sesi pertama (di HP hanya kalimat dan tombol).
 - **Audit tampilan (skill design-taste-frontend), tanpa mengubah desain:** dibetulkan: slide Lihat semua mentor tidak terlihat saat difokus lewat Tab (carousel kini menggeser ke kartu yang difokus), dan urutan heading Harga (judul kartu h3 → h2, tampilan sama). Tidak dikerjakan atas pilihan peserta: area sentuh titik penanda di HP (14px, di bawah 24px WCAG). Dicatat untuk nanti: belum ada skip link (pekan 7), logo dan link menu di bawah 44px (aturan Button pekan 4). Paragraf keterangan #595958 di #F4F3EE (6,31:1) lolos WCAG AA, sudah ada di tabel kontras.
 - Belum ditindaklanjuti: Putri Ayu kini tanpa hijab dan dua foto pengganti terakhir (Putri, Hendra) tidak semirip mentor lain dengan user Indonesia; benefit sesi pertama di Beranda hanya tampil di desktop.
+
+**Redesign "meja sesi", 7 Desember 2026:**
+
+- Cek website setelah pembaruan starter kit: tidak ada kotak placeholder yang terlihat, tetapi icon berupa karakter teks campuran (↗ → ✕ ✓). Ditindaklanjuti: satu icon set Lucide SVG.
+- Catatan skill frontend-design: latar hitam dengan satu aksen hijau terang termasuk ciri halaman generik; karena palet dikunci, ciri khas dibawa tampilan produk dan latar terang yang dominan.
+- Checker layout: kartu hitam keluar dari tepi di HP dan footer tidak rata kiri di 768px; keduanya dibetulkan. Temuan "satu section per layar" dari skill tidak dipakai karena bukan aturan di `CLAUDE.md`.
+- Bug yang ditemukan saat cek: pesan "Belum ada mentor" ikut tampil di Daftar mentor, dan kartu catatan menutupi nama mentor di Hero; keduanya dibetulkan.
+- Alasan memilih arah ditulis peserta dan diperhalus atas permintaannya: "Dipilih karena Hero cukup menampilkan satu mentor, jadi lebih sederhana dan pengunjung tidak perlu repot, sekaligus menambah kesan similarity dengan tampilan section lainnya; arah sebelumnya (Hero carousel) kurang efektif karena pengunjung harus swipe dulu untuk melihat semua mentor."
+- Review gestalt atas permintaan peserta: tiga perbaikan (jumlah mentor di tile Bidang sejajar, kutipan Dimas dan namanya dikelompokkan, judul langkah Satu sesi di atas mock di HP). Belum ditindaklanjuti: hijau juga dipakai untuk label bidang yang tidak bisa diklik.
 
 ## Refleksi
 

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mentorku: belajar dari yang sudah sampai di sana</title>
+  <meta name="description" content="Video call 1-on-1 selama 45 menit bareng praktisi berpengalaman, buat latihan interview, negosiasi, sampai siap jadi tech lead.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
@@ -11,15 +12,34 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Satu icon set: Lucide (ISC), ditanam sebagai sprite SVG -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+
   <header class="site-header">
-    <div class="container">
+    <div class="container header-row">
       <a class="logo" href="index.html">Mentorku</a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu">
-        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
       <div class="nav-backdrop" hidden></div>
       <nav class="nav" id="nav-menu" aria-label="Navigasi utama">
-        <button type="button" class="nav-close" aria-label="Tutup menu">✕</button>
+        <button type="button" class="nav-close" aria-label="Tutup menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
         <ul>
           <li><a href="index.html" aria-current="page">Beranda</a></li>
           <li><a href="mentor.html">Daftar mentor</a></li>
@@ -29,283 +49,294 @@
     </div>
   </header>
 
-  <main>
-    <!-- 1. Hero (ref. kartu foto Topmate): slogan + tombol Pesan sesi (aksi utama) di kiri;
-         kartu foto besar di kanan, satu mentor per bidang bergantian lewat tombol panah, dengan rating, sesi, dan pengalaman (M1, M3) -->
-    <section class="section hero" aria-labelledby="hero-title">
+  <main id="main">
+    <!-- 1. Hero · M1, M3, aksi utama. Tanpa carousel: produk sendiri (bingkai video call + kartu jadwal dan catatan dari data contoh)
+         di kanan; kolom target dan chip bidang (ref. Wanaka) langsung ke Daftar mentor dengan filter terpilih -->
+    <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-text">
-          <h1 id="hero-title" class="title-lines"><span>Belajar dari orang</span> <span>yang sudah sampai</span> <span>di posisi impianmu.</span></h1>
-          <p class="lead">Ngobrol 1-on-1 lewat video call bareng praktisi berpengalaman. Mulai dari latihan interview sampai siap jadi tech lead.</p>
-          <a class="btn hero-cta" href="../app/daftar.html">Pesan sesi pertamamu</a>
+          <h1 id="hero-title" class="enter" style="--d:0">Belajar dari orang yang sudah sampai di posisi impianmu.</h1>
+          <p class="lead enter" style="--d:1">Ngobrol 1-on-1 lewat video call bareng praktisi berpengalaman. Mulai dari latihan interview sampai siap jadi tech lead.</p>
+
+          <div class="hero-actions enter" style="--d:2">
+            <a class="btn btn-primary" href="../app/daftar.html">Pesan sesi pertamamu</a>
+            <a class="avatar-link" href="mentor.html">
+              <span class="avatar-stack" aria-hidden="true">
+                <img src="img/mentor-hendra.jpg" alt=""><img src="img/mentor-nadia.jpg" alt=""><img src="img/mentor-fajar.jpg" alt=""><img src="img/mentor-putri.jpg" alt="">
+              </span>
+              <span class="link-line">Kenalan sama 8 mentornya</span>
+            </a>
+          </div>
+
+          <form class="target-box enter" style="--d:3" action="mentor.html" method="get" role="search">
+            <label class="target-label" for="hero-q">Mau latihan apa?</label>
+            <div class="target-row">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="hero-q" name="q" type="search" placeholder="Contoh: negosiasi gaji" autocomplete="off">
+              <button type="submit" class="btn btn-small">Cari mentor</button>
+            </div>
+            <ul class="chip-row plain-list" aria-label="Atau pilih bidang">
+              <li><a class="chip" href="mentor.html?bidang=Interview">Interview</a></li>
+              <li><a class="chip" href="mentor.html?bidang=CV%20dan%20portofolio">CV dan portofolio</a></li>
+              <li><a class="chip" href="mentor.html?bidang=Presentasi">Presentasi</a></li>
+              <li><a class="chip" href="mentor.html?bidang=Bahasa%20Inggris%20untuk%20kerja">Bahasa Inggris</a></li>
+              <li><a class="chip" href="mentor.html?bidang=Negosiasi">Negosiasi</a></li>
+              <li><a class="chip" href="mentor.html?bidang=Memimpin%20tim">Memimpin tim</a></li>
+            </ul>
+          </form>
         </div>
 
-        <div class="hero-photo">
-          <!-- Geser (swipe) untuk ganti mentor; titik di bawah menandai posisi dan bisa diklik -->
-          <ul class="hero-track carousel-track plain-list" id="hero-track" aria-label="Mentor pilihan, geser untuk lihat yang lain" tabindex="0">
-            <li class="hero-slide" id="hero-slide-1" aria-label="1 dari 7">
-              <div class="hero-frame">
-                <div class="ph photo hero-photo-img" aria-hidden="true"><img src="img/mentor-nadia.jpg" alt=""></div>
-                <div class="hero-photo-card">
-                  <p class="hero-photo-name">Nadia Rahma</p>
-                  <p class="muted">Engineering manager di perusahaan logistik</p>
-                  <ul class="stats hero-stats">
-                    <li><strong>4,9</strong> rating</li>
-                    <li><strong>214</strong> sesi</li>
-                    <li><strong>12</strong> tahun pengalaman</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="hero-slide" id="hero-slide-2" aria-label="2 dari 7">
-              <div class="hero-frame">
-                <div class="ph photo hero-photo-img" aria-hidden="true"><img src="img/mentor-fajar.jpg" alt="" loading="lazy"></div>
-                <div class="hero-photo-card">
-                  <p class="hero-photo-name">Fajar Kurniawan</p>
-                  <p class="muted">Engineering manager</p>
-                  <ul class="stats hero-stats">
-                    <li><strong>4,9</strong> rating</li>
-                    <li><strong>187</strong> sesi</li>
-                    <li><strong>11</strong> tahun pengalaman</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="hero-slide" id="hero-slide-3" aria-label="3 dari 7">
-              <div class="hero-frame">
-                <div class="ph photo hero-photo-img" aria-hidden="true"><img src="img/mentor-bagus.jpg" alt="" loading="lazy"></div>
-                <div class="hero-photo-card">
-                  <p class="hero-photo-name">Bagus Setiawan</p>
-                  <p class="muted">Senior backend engineer dan pembicara konferensi</p>
-                  <ul class="stats hero-stats">
-                    <li><strong>4,8</strong> rating</li>
-                    <li><strong>132</strong> sesi</li>
-                    <li><strong>9</strong> tahun pengalaman</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="hero-slide" id="hero-slide-4" aria-label="4 dari 7">
-              <div class="hero-frame">
-                <div class="ph photo hero-photo-img" aria-hidden="true"><img src="img/mentor-hendra.jpg" alt="" loading="lazy"></div>
-                <div class="hero-photo-card">
-                  <p class="hero-photo-name">Hendra Wijaya</p>
-                  <p class="muted">Technical recruiter di perusahaan teknologi</p>
-                  <ul class="stats hero-stats">
-                    <li><strong>4,8</strong> rating</li>
-                    <li><strong>176</strong> sesi</li>
-                    <li><strong>8</strong> tahun pengalaman</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="hero-slide" id="hero-slide-5" aria-label="5 dari 7">
-              <div class="hero-frame">
-                <div class="ph photo hero-photo-img" aria-hidden="true"><img src="img/mentor-putri.jpg" alt="" loading="lazy"></div>
-                <div class="hero-photo-card">
-                  <p class="hero-photo-name">Putri Ayu</p>
-                  <p class="muted">Talent acquisition lead di startup</p>
-                  <ul class="stats hero-stats">
-                    <li><strong>4,7</strong> rating</li>
-                    <li><strong>158</strong> sesi</li>
-                    <li><strong>7</strong> tahun pengalaman</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="hero-slide" id="hero-slide-6" aria-label="6 dari 7">
-              <div class="hero-frame">
-                <div class="ph photo hero-photo-img" aria-hidden="true"><img src="img/mentor-citra.jpg" alt="" loading="lazy"></div>
-                <div class="hero-photo-card">
-                  <p class="hero-photo-name">Citra Maharani</p>
-                  <p class="muted">Product manager di perusahaan global</p>
-                  <ul class="stats hero-stats">
-                    <li><strong>4,6</strong> rating</li>
-                    <li><strong>98</strong> sesi</li>
-                    <li><strong>10</strong> tahun pengalaman</li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="hero-slide" id="hero-slide-7" aria-label="7 dari 7">
-              <a class="hero-all" href="mentor.html">
-                <span class="hero-all-avatars" aria-hidden="true"><img src="img/mentor-nadia.jpg" alt="" loading="lazy"><img src="img/mentor-fajar.jpg" alt="" loading="lazy"><img src="img/mentor-bagus.jpg" alt="" loading="lazy"><img src="img/mentor-hendra.jpg" alt="" loading="lazy"><img src="img/mentor-putri.jpg" alt="" loading="lazy"><img src="img/mentor-citra.jpg" alt="" loading="lazy"><img src="img/mentor-laras.jpg" alt="" loading="lazy"><img src="img/mentor-yusuf.jpg" alt="" loading="lazy"></span>
-                <span class="hero-all-title">Masih ada mentor lain</span>
-                <span class="hero-all-text">8 mentor di 6 bidang. Cari yang paling pas sama targetmu.</span>
-                <span class="hero-all-link">Lihat semua mentor <span aria-hidden="true">→</span></span>
-              </a>
-            </li>
-          </ul>
-          <div class="dots dots-dark" id="hero-dots" data-track="hero-track"><button type="button" class="dot" aria-label="Lihat Nadia Rahma" aria-current="true"></button><button type="button" class="dot" aria-label="Lihat Fajar Kurniawan"></button><button type="button" class="dot" aria-label="Lihat Bagus Setiawan"></button><button type="button" class="dot" aria-label="Lihat Hendra Wijaya"></button><button type="button" class="dot" aria-label="Lihat Putri Ayu"></button><button type="button" class="dot" aria-label="Lihat Citra Maharani"></button><button type="button" class="dot" aria-label="Lihat semua mentor"></button></div>
+        <!-- Tampilan produk dari data contoh: sesi Hendra di user.json (3 Des, 15:00 WIB) dan catatan Nadia -->
+        <div class="hero-stage enter" style="--d:1">
+          <div class="call-frame">
+            <img class="call-photo" src="img/mentor-hendra.jpg" alt="Hendra Wijaya, mentor interview, di layar video call">
+            <div class="call-bar" aria-hidden="true">
+              <span class="call-btn"><svg class="icon"><use href="#i-mic"/></svg></span>
+              <span class="call-btn"><svg class="icon"><use href="#i-video"/></svg></span>
+              <span class="call-btn call-end"><svg class="icon"><use href="#i-x"/></svg></span>
+            </div>
+            <div class="call-name">
+              <strong>Hendra Wijaya</strong>
+              <span>Technical recruiter</span>
+              <span class="rating"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>4,8</span>
+            </div>
+          </div>
+
+          <div class="float float-slot enter" style="--d:3">
+            <p class="status"><span class="live-dot" aria-hidden="true"></span>Sesi terkonfirmasi</p>
+            <p class="float-title">Simulasi interview perilaku</p>
+            <p class="float-meta"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Kamis, 3 Desember</p>
+            <p class="float-meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>15:00 WIB, 45 menit</p>
+          </div>
+
+          <div class="float float-note enter" style="--d:4">
+            <p class="float-head"><img src="img/mentor-nadia.jpg" alt="" class="mini-avatar">Catatan dari Nadia</p>
+            <p>Siapkan tiga bukti kontribusi dengan angka sebelum bicara dengan atasan.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- About: identitas Mentorku lewat manifesto dan kontras sebelum/sesudah, lalu link ke Cerita user · atas permintaan peserta -->
-    <section class="section section-light about" aria-labelledby="about-title">
+    <!-- Strip angka (ref. Miro) · M3: semua angka dihitung dari data/mentors.json -->
+    <section class="stats-band" aria-label="Mentorku dalam angka">
       <div class="container">
-        <p class="about-kicker">Kenapa Mentorku ada</p>
-        <h2 id="about-title" class="about-manifesto">
-          <span>Naik level nggak harus ditebak sendirian.</span>
-          <span>Tanya ke yang sudah pernah sampai.</span>
-        </h2>
-        <p class="lead about-lead">Mentorku mempertemukan kamu dengan praktisi lewat video call 1-on-1, 45 menit, khusus soft skill. Bukan kelas grup, bukan video rekaman, bukan bantuan coding.</p>
-
-        <div class="about-contrast">
-          <div class="about-col about-col-weak">
-            <p class="about-label">Kalau sendirian</p>
-            <ul class="plain-list">
-              <li>Baca puluhan artikel, tapi nggak tahu mana yang cocok buat kamu.</li>
-              <li>Latihan interview di depan cermin.</li>
-              <li>Nggak tahu sudah maju atau belum.</li>
-            </ul>
-          </div>
-          <div class="about-col about-col-strong">
-            <p class="about-label">Kalau bareng mentor</p>
-            <ul class="plain-list">
-              <li>Arahan spesifik dari orang yang sudah lewat jalan itu.</li>
-              <li>Simulasi bareng orang yang biasa jadi pewawancara.</li>
-              <li>Catatan setelah tiap sesi, jadi kemajuannya kelihatan.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Link ke testimoni, menggantikan contoh perjalanan Rino (dihapus karena redundan) -->
-        <a class="about-jump" href="#cerita">Dengarkan dari yang sudah coba <span aria-hidden="true">→</span></a>
-
+        <ul class="stat-row plain-list">
+          <li><strong>8</strong><span>mentor praktisi</span></li>
+          <li><strong>6</strong><span>bidang soft skill</span></li>
+          <li><strong>1.102</strong><span>sesi sudah jalan</span></li>
+          <li><strong>4,5–4,9</strong><span>rating tiap mentor</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- 2. Bidang:enam bidang dan apa yang dilatih di sesinya (ref. Categories skillex) · M1, M2 -->
-    <section class="section section-dark bidang-section" aria-labelledby="bidang-title">
+    <!-- 2. About: manifesto menempel di kiri, kontras di kanan · identitas -->
+    <section class="section about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-intro">
+          <h2 id="about-title" class="manifesto">
+            <span>Naik level nggak harus ditebak sendirian.</span>
+            <span>Tanya ke yang sudah pernah sampai.</span>
+          </h2>
+          <p class="lead">Mentorku mempertemukan kamu dengan praktisi lewat video call 1-on-1, 45 menit, khusus soft skill. Bukan kelas grup, bukan video rekaman, bukan bantuan coding.</p>
+          <a class="text-link" href="#cerita">Dengarkan dari yang sudah coba</a>
+        </div>
+
+        <div class="contrast">
+          <div class="contrast-col contrast-weak">
+            <h3>Kalau sendirian</h3>
+            <ul class="icon-list plain-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Baca puluhan artikel, tapi nggak tahu mana yang cocok buat kamu.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Latihan interview di depan cermin.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Nggak tahu sudah maju atau belum.</li>
+            </ul>
+          </div>
+          <div class="contrast-col contrast-strong">
+            <h3>Kalau bareng mentor</h3>
+            <ul class="icon-list plain-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Arahan spesifik dari orang yang sudah lewat jalan itu.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Simulasi bareng orang yang biasa jadi pewawancara.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Catatan setelah tiap sesi, jadi kemajuannya kelihatan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Satu sesi (ref. HeroUI, tampilan produk) · M2: alur satu sesi dari data contoh (jadwal Hendra, catatan Putri) -->
+    <section class="section section-white session" aria-labelledby="session-title">
       <div class="container">
         <div class="section-head">
-          <p class="about-kicker">Mau latihan apa</p>
-          <h2 id="bidang-title" class="story-title">
-            <span>Targetmu beda,</span>
-            <span>latihannya juga beda.</span>
-          </h2>
-          <p class="lead hide-mobile">Enam bidang soft skill yang bisa kamu latih bareng mentor. Pilih satu, lalu lihat siapa yang bisa bantu.</p>
+          <h2 id="session-title">Satu sesi, dari pilih jam sampai baca catatan.</h2>
+          <p class="lead">Rp250.000 untuk 45 menit ngobrol berdua. Ini yang kamu lewati.</p>
         </div>
-        <div class="bidang-wrap">
-          <ul class="bidang-list plain-list" id="bidang-list">
-          <li>
-            <a class="bidang-tile" href="mentor.html?bidang=Interview">
-              <div class="ph photo photo-scene bidang-img" aria-hidden="true"><img src="img/bidang-interview.jpg" alt="" loading="lazy"><span class="card-arrow">↗</span></div>
-              <h3>Interview</h3>
-              <p class="muted">Simulasi interview dan metode STAR</p>
+
+        <ol class="step-grid plain-list">
+          <li class="step">
+            <div class="mock mock-slots" aria-hidden="true">
+              <div class="mock-head"><img src="img/mentor-hendra.jpg" alt="" class="mini-avatar"><span>Jadwal Hendra</span><span class="mock-tz">WIB</span></div>
+              <div class="slot-days">
+                <div class="slot-day"><span class="slot-date">Sel, 1 Des</span><span class="slot">09:00</span><span class="slot">13:00</span></div>
+                <div class="slot-day"><span class="slot-date">Kam, 3 Des</span><span class="slot">10:00</span><span class="slot slot-picked"><svg class="icon"><use href="#i-check"/></svg>15:00</span></div>
+                <div class="slot-day"><span class="slot-date">Sab, 5 Des</span><span class="slot">08:00</span></div>
+              </div>
+            </div>
+            <p class="step-no">Langkah 1</p>
+            <h3>Pilih jam yang pas</h3>
+            <p>Semua jam ditulis dalam WIB, jadi kamu nggak perlu hitung beda zona waktu.</p>
+          </li>
+          <li class="step">
+            <div class="mock mock-call" aria-hidden="true">
+              <div class="mini-call">
+                <img src="img/mentor-hendra.jpg" alt="">
+                <span class="mini-self">R</span>
+              </div>
+              <div class="mock-progress"><span class="mock-progress-bar"></span></div>
+              <div class="mock-foot"><svg class="icon"><use href="#i-video"/></svg><span>Video call 1-on-1</span><span class="mock-tz">45 menit</span></div>
+            </div>
+            <p class="step-no">Langkah 2</p>
+            <h3>Ngobrol 45 menit</h3>
+            <p>Link video call-nya ada di halaman detail sesi, dan dikirim juga ke email-mu.</p>
+          </li>
+          <li class="step">
+            <div class="mock mock-note" aria-hidden="true">
+              <div class="mock-head"><svg class="icon"><use href="#i-note"/></svg><span>Review CV bareng Putri</span><span class="mock-tz">20 Nov</span></div>
+              <p>Ringkasan CV terlalu umum. Mulai setiap poin dengan hasil, bukan tugas, dan tautkan repo yang paling rapi.</p>
+            </div>
+            <p class="step-no">Langkah 3</p>
+            <h3>Baca catatannya lagi</h3>
+            <p>Mentor menulis catatan setelah sesi. Buka lagi kapan aja sebelum sesi berikutnya.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Bidang: band hitam, grid bento, avatar dan jumlah mentor per bidang dari data · M1, M2 -->
+    <section class="section section-dark bidang" aria-labelledby="bidang-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="bidang-title">Targetmu beda, latihannya juga beda.</h2>
+          <p class="lead">Enam bidang soft skill. Pilih satu, lalu lihat siapa yang bisa bantu.</p>
+        </div>
+        <ul class="bento plain-list">
+          <li class="tile tile-wide">
+            <a href="mentor.html?bidang=Interview">
+              <span class="tile-photo"><img src="img/bidang-interview.jpg" alt="" loading="lazy"></span>
+              <span class="tile-body">
+                <span class="tile-title">Interview</span>
+                <span class="tile-text">Simulasi interview dan metode STAR</span>
+                <span class="tile-foot"><span class="avatar-stack avatar-stack-sm" aria-hidden="true"><img src="img/mentor-hendra.jpg" alt="" loading="lazy"><img src="img/mentor-yusuf.jpg" alt="" loading="lazy"></span>2 mentor</span>
+              </span>
+              <span class="tile-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
-          <li>
-            <a class="bidang-tile" href="mentor.html?bidang=CV%20dan%20portofolio">
-              <div class="ph photo photo-scene bidang-img" aria-hidden="true"><img src="img/bidang-cv.jpg" alt="" loading="lazy"><span class="card-arrow">↗</span></div>
-              <h3>CV dan portofolio</h3>
-              <p class="muted">Review CV, portofolio, dan LinkedIn</p>
+          <li class="tile">
+            <a href="mentor.html?bidang=CV%20dan%20portofolio">
+              <span class="tile-photo"><img src="img/bidang-cv.jpg" alt="" loading="lazy"></span>
+              <span class="tile-body">
+                <span class="tile-title">CV dan portofolio</span>
+                <span class="tile-text">Review CV, portofolio, dan LinkedIn</span>
+                <span class="tile-foot"><span class="avatar-stack avatar-stack-sm" aria-hidden="true"><img src="img/mentor-putri.jpg" alt="" loading="lazy"></span>1 mentor</span>
+              </span>
+              <span class="tile-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
-          <li>
-            <a class="bidang-tile" href="mentor.html?bidang=Presentasi">
-              <div class="ph photo photo-scene bidang-img" aria-hidden="true"><img src="img/bidang-presentasi.jpg" alt="" loading="lazy"><span class="card-arrow">↗</span></div>
-              <h3>Presentasi</h3>
-              <p class="muted">Demo fitur dan presentasi ke atasan</p>
+          <li class="tile">
+            <a href="mentor.html?bidang=Presentasi">
+              <span class="tile-photo"><img src="img/bidang-presentasi.jpg" alt="" loading="lazy"></span>
+              <span class="tile-body">
+                <span class="tile-title">Presentasi</span>
+                <span class="tile-text">Demo fitur dan presentasi ke atasan</span>
+                <span class="tile-foot"><span class="avatar-stack avatar-stack-sm" aria-hidden="true"><img src="img/mentor-bagus.jpg" alt="" loading="lazy"></span>1 mentor</span>
+              </span>
+              <span class="tile-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
-          <li>
-            <a class="bidang-tile" href="mentor.html?bidang=Bahasa%20Inggris%20untuk%20kerja">
-              <div class="ph photo photo-scene bidang-img" aria-hidden="true"><img src="img/bidang-inggris.jpg" alt="" loading="lazy"><span class="card-arrow">↗</span></div>
-              <h3>Bahasa Inggris untuk kerja</h3>
-              <p class="muted">Standup, rapat, dan ngobrol sama klien</p>
+          <li class="tile">
+            <a href="mentor.html?bidang=Bahasa%20Inggris%20untuk%20kerja">
+              <span class="tile-photo"><img src="img/bidang-inggris.jpg" alt="" loading="lazy"></span>
+              <span class="tile-body">
+                <span class="tile-title">Bahasa Inggris untuk kerja</span>
+                <span class="tile-text">Standup, rapat, dan ngobrol sama klien</span>
+                <span class="tile-foot"><span class="avatar-stack avatar-stack-sm" aria-hidden="true"><img src="img/mentor-citra.jpg" alt="" loading="lazy"><img src="img/mentor-laras.jpg" alt="" loading="lazy"></span>2 mentor</span>
+              </span>
+              <span class="tile-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
-          <li>
-            <a class="bidang-tile" href="mentor.html?bidang=Negosiasi">
-              <div class="ph photo photo-scene bidang-img" aria-hidden="true"><img src="img/bidang-negosiasi.jpg" alt="" loading="lazy"><span class="card-arrow">↗</span></div>
-              <h3>Negosiasi</h3>
-              <p class="muted">Gaji, promosi, dan pindah kerja</p>
+          <li class="tile">
+            <a href="mentor.html?bidang=Negosiasi">
+              <span class="tile-photo"><img src="img/bidang-negosiasi.jpg" alt="" loading="lazy"></span>
+              <span class="tile-body">
+                <span class="tile-title">Negosiasi</span>
+                <span class="tile-text">Gaji, promosi, dan pindah kerja</span>
+                <span class="tile-foot"><span class="avatar-stack avatar-stack-sm" aria-hidden="true"><img src="img/mentor-nadia.jpg" alt="" loading="lazy"></span>1 mentor</span>
+              </span>
+              <span class="tile-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
-          <li>
-            <a class="bidang-tile" href="mentor.html?bidang=Memimpin%20tim">
-              <div class="ph photo photo-scene bidang-img" aria-hidden="true"><img src="img/bidang-tim.jpg" alt="" loading="lazy"><span class="card-arrow">↗</span></div>
-              <h3>Memimpin tim</h3>
-              <p class="muted">Persiapan jadi tech lead</p>
+          <li class="tile tile-wide">
+            <a href="mentor.html?bidang=Memimpin%20tim">
+              <span class="tile-photo"><img src="img/bidang-tim.jpg" alt="" loading="lazy"></span>
+              <span class="tile-body">
+                <span class="tile-title">Memimpin tim</span>
+                <span class="tile-text">Persiapan jadi tech lead</span>
+                <span class="tile-foot"><span class="avatar-stack avatar-stack-sm" aria-hidden="true"><img src="img/mentor-fajar.jpg" alt="" loading="lazy"></span>1 mentor</span>
+              </span>
+              <span class="tile-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
         </ul>
-          <!-- Hanya di HP: kartu digeser (swipe), titik menandai posisi -->
-          <div class="dots dots-dark bidang-dots" id="bidang-dots" data-track="bidang-list"><button type="button" class="dot" aria-label="Lihat bidang Interview" aria-current="true"></button><button type="button" class="dot" aria-label="Lihat bidang CV dan portofolio"></button><button type="button" class="dot" aria-label="Lihat bidang Presentasi"></button><button type="button" class="dot" aria-label="Lihat bidang Bahasa Inggris untuk kerja"></button><button type="button" class="dot" aria-label="Lihat bidang Negosiasi"></button><button type="button" class="dot" aria-label="Lihat bidang Memimpin tim"></button></div>
-        </div>
       </div>
     </section>
 
-    <!-- 3. Cerita User: testimoni user Mentorku · M3. Satu kutipan besar sebagai sorotan, dua lainnya di sampingnya -->
-    <section class="section section-light" id="cerita" aria-labelledby="cerita-title">
+    <!-- 4. Cerita user + kartu ajakan hitam · M3, aksi utama -->
+    <section class="section" id="cerita" aria-labelledby="cerita-title">
       <div class="container">
         <div class="section-head">
-          <p class="about-kicker">Cerita user</p>
-          <h2 id="cerita-title" class="story-title">
-            <span>Mereka sudah duluan.</span>
-            <span>Ini kata mereka.</span>
-          </h2>
+          <h2 id="cerita-title">Mereka sudah duluan. Ini kata mereka.</h2>
         </div>
 
         <div class="quote-layout">
           <figure class="quote quote-feature">
-            <blockquote>
-              <p>"Cuma satu sesi review CV, dan bulan itu panggilan interview-ku naik dua kali lipat."</p>
-            </blockquote>
-            <figcaption class="quote-by"><div class="ph photo ph-avatar" aria-hidden="true"><img src="img/user-dimas.jpg" alt="" loading="lazy"></div><span><strong>Dimas</strong><br><span class="muted">Backend developer</span></span></figcaption>
+            <svg class="icon quote-mark" aria-hidden="true"><use href="#i-quote"/></svg>
+            <blockquote><p>“Cuma satu sesi review CV, dan bulan itu panggilan interview-ku naik dua kali lipat.”</p></blockquote>
+            <figcaption class="quote-by"><img class="avatar" src="img/user-dimas.jpg" alt="" loading="lazy"><span><strong>Dimas</strong><span class="muted">Backend developer</span></span></figcaption>
           </figure>
           <div class="quote-side">
-            <figure class="card quote">
-              <blockquote>
-                <p>"Mentornya bantu aku menjelaskan estimasi ke PM, tanpa kedengaran kayak cari alasan."</p>
-              </blockquote>
-              <figcaption class="quote-by"><div class="ph photo ph-avatar ph-avatar-sm" aria-hidden="true"><img src="img/user-wulan.jpg" alt="" loading="lazy"></div><span class="muted">Wulan, Frontend developer</span></figcaption>
+            <figure class="quote">
+              <blockquote><p>“Mentornya bantu aku menjelaskan estimasi ke PM, tanpa kedengaran kayak cari alasan.”</p></blockquote>
+              <figcaption class="quote-by"><img class="avatar avatar-sm" src="img/user-wulan.jpg" alt="" loading="lazy"><span><strong>Wulan</strong><span class="muted">Frontend developer</span></span></figcaption>
             </figure>
-            <figure class="card quote">
-              <blockquote>
-                <p>"Simulasi interview-nya mirip banget sama interview aslinya. Pas hari H jadi lebih siap."</p>
-              </blockquote>
-              <figcaption class="quote-by"><div class="ph photo ph-avatar ph-avatar-sm" aria-hidden="true"><img src="img/user-reza.jpg" alt="" loading="lazy"></div><span class="muted">Reza, Software engineer</span></figcaption>
+            <figure class="quote">
+              <blockquote><p>“Simulasi interview-nya mirip banget sama interview aslinya. Pas hari H jadi lebih siap.”</p></blockquote>
+              <figcaption class="quote-by"><img class="avatar avatar-sm" src="img/user-reza.jpg" alt="" loading="lazy"><span><strong>Reza</strong><span class="muted">Software engineer</span></span></figcaption>
             </figure>
           </div>
         </div>
 
-
-        <!-- Ajakan di section yang sama dengan Cerita user (revisi peserta): kartu hitam dengan hook, ajakan, tombol Pesan sesi,
-             dan benefit sesi pertama dari data/plans.json · aksi utama -->
-        <div class="cta-card" aria-label="Ajakan pesan sesi pertama" role="region">
-          <div class="cta-card-main">
-            <p class="about-kicker">Sekarang giliranmu</p>
-            <h2 id="cta-title" class="story-title">
-              <span>Target kariermu</span>
-              <span>tinggal beberapa bulan lagi?</span>
-            </h2>
-            <p class="cta-card-short">Siap ngobrol sama mentor pertamamu? Mulai dari satu sesi aja.</p>
+        <div class="cta-card" role="region" aria-labelledby="cta-title">
+          <div class="cta-main">
+            <h2 id="cta-title">Target kariermu tinggal beberapa bulan lagi?</h2>
             <p class="lead">Nggak usah nebak sendirian. Ngobrol sama orang yang sudah sampai di sana, mulai dari satu sesi.</p>
-            <a class="btn" href="../app/daftar.html">Pesan sesi pertamamu</a>
+            <a class="btn btn-primary" href="../app/daftar.html">Pesan sesi pertamamu</a>
           </div>
-          <div class="cta-card-side">
-            <p class="cta-card-label">Yang kamu dapat di sesi pertama</p>
-            <ul class="check-list cta-benefits plain-list">
-              <li>Video call 1-on-1 selama 45 menit</li>
-              <li>Catatan dari mentor setelah sesi</li>
-              <li>Bisa ganti jadwal sampai 24 jam sebelumnya</li>
+          <div class="cta-side">
+            <p class="cta-side-title">Yang kamu dapat di sesi pertama</p>
+            <ul class="icon-list plain-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Video call 1-on-1 selama 45 menit</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Catatan dari mentor setelah sesi</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Bisa ganti jadwal sampai 24 jam sebelumnya</li>
             </ul>
-            <p class="cta-card-price">Rp250.000 per sesi, nggak terikat paket.</p>
+            <p class="cta-price"><strong>Rp250.000</strong> per sesi, nggak terikat paket.</p>
           </div>
         </div>
       </div>
     </section>
-
-
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container footer-row">
       <a class="logo" href="index.html">Mentorku</a>
-      <ul>
+      <ul class="plain-list footer-links">
         <li><a href="index.html">Beranda</a></li>
         <li><a href="mentor.html">Daftar mentor</a></li>
         <li><a href="harga.html">Harga</a></li>
@@ -313,7 +344,6 @@
       <p class="muted">Langkah karier berikutnya terasa lebih ringan kalau ada yang menemani.</p>
     </div>
   </footer>
-  <script src="carousel.js"></script>
-    <script src="nav.js"></script>
+  <script src="nav.js"></script>
 </body>
 </html>
