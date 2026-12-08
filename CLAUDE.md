@@ -108,7 +108,7 @@ Isi "Tanggapan peserta" dari pesan peserta berikutnya; kalau belum ada, tulis "m
 
 ## Progres
 
-**Pekan sekarang:** 3
+**Pekan sekarang:** 4
 
 Setiap langkah punya panduan di `langkah/pekan-N.md` dengan nomor yang sama: kenapa, apa yang ditulis, template, dan kapan cukup. *(kamu)* = kamu yang menulis, di chat atau langsung di dokumen ini. *(Claude Code)* = Claude Code membangun dari tulisanmu. Langkah dicentang setelah kamu menilai hasilnya: lewat `/cek`, atau dengan bilang sudah pas.
 
@@ -139,11 +139,11 @@ _(dikerjakan dengan alur lama)_
 - [x] 3.7 Laporan pekan ini dengan `/laporan` *(kamu dan Claude Code)*
 
 ### Pekan 4 · Spacing dan design token
-- [ ] 4.1 Tulis spacing scale, ukuran icon, dan aturan Button dan Input *(kamu)*
-- [ ] 4.2 Pindahkan nilai yang berulang ke `tokens.css` *(Claude Code)*
-- [ ] 4.3 Buat Button dan Input dari token, pakai di semua halaman website *(Claude Code)*
-- [ ] 4.4 Putuskan nasib setiap nilai lepas di luar token *(kamu)*
-- [ ] 4.5 Laporan pekan ini dengan `/laporan` *(kamu dan Claude Code)*
+- [x] 4.1 Tulis spacing scale, ukuran icon, dan aturan Button dan Input *(kamu)*
+- [x] 4.2 Pindahkan nilai yang berulang ke `tokens.css` *(Claude Code)*
+- [x] 4.3 Buat Button dan Input dari token, pakai di semua halaman website *(Claude Code)*
+- [x] 4.4 Putuskan nasib setiap nilai lepas di luar token *(kamu)*
+- [x] 4.5 Laporan pekan ini dengan `/laporan` *(kamu dan Claude Code)*
 
 ### Pekan 5 · Dari website ke web app
 - [ ] 5.1 Tulis sisa feedback pekan 1–4 yang dikerjakan dan alasannya *(kamu)*
@@ -393,10 +393,18 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 ## 6. Token dan component (pekan 4)
 
 - Token ada di `tokens.css`. Aturan: semua warna, ukuran, spacing, dan radius lewat token.
-- **Spacing scale:** []
-- **Icon:** [ukuran untuk peran apa, jarak ke teks, icon tanpa teks punya label dan target sentuh minimal 44px]
-- **Button:** [varian, ukuran, fokus terlihat, target sentuh minimal 44px]
-- **Input:** [label, hint, error, fokus]
+- **Spacing scale:** 4, 8, 12, 16, 24, 32, 48, 64; 4–12 untuk jarak dalam satu info, 16 untuk jarak antar bagian dalam satu kelompok dan antar kartu sejenis, 24 sebelum tombol, 32 dari kepala section ke isinya, 64 untuk jarak antar section (48 di HP).
+- **Icon:** 14 di samping teks kecil (bintang rating, slot jam), 16 di kartu kecil yang melayang di Hero, 18 di tombol mock video call, 20 sebagai ukuran default (list ✓ ✕, FAQ, tombol), 24 untuk tombol buka dan tutup menu di HP; jarak ke teks 8 (12 di list ✓ ✕); icon tanpa teks (buka dan tutup menu) punya label "Buka menu" atau "Tutup menu" dan target sentuh minimal 44px.
+- **Button:** varian primary (hijau), sekunder (bergaris hitam), dan kecil (hitam, di header); tinggi 52px, yang kecil 44px; hover primary naik dengan bayangan hitam, sekunder jadi hitam, kecil jadi hijau tua; fokus garis hitam 3px berjarak 3px (hijau di section hitam); disabled latar abu #E2E1DD dengan teks #595958, tanpa hover, cursor not-allowed; target sentuh minimal 44px.
+- **Input:** label di atas input; hint lewat placeholder, tanpa teks hint terpisah, karena terlalu banyak yang dilihat membuat user frustasi; error warna #C0392B, muncul di bawah label, garis kolom ikut merah dan ditebalkan 2px; fokus seperti sekarang, garis hitam dengan cincin hijau 3px; disabled berlatar abu #E2E1DD sama seperti disabled Button.
+- **Nilai lepas** (langkah 4.4, usulan Claude Code yang disetujui; "harusnya ini masih digunakan untuk semua layout dan tidak dipakai hanya sekali"):
+  - Nilai lepas: posisi 8, 12, 16, 20px di `website/style.css` → `--space-*`, 20 jadi 16, karena foto mentor di HP harus sejajar dengan padding kartu 16
+  - Nilai lepas: ukuran avatar, tombol bulat, dan titik 6–72px di `website/style.css` → `--size-8` sampai `--size-72` (36 jadi 40, 6 jadi 8), karena ukuran yang beda tipis terbaca tidak sengaja
+  - Nilai lepas: lebar 1200px dan 760px di `website/style.css` → `--container` dan `--measure`, karena dipakai lagi di web app
+  - Nilai lepas: bayangan dan latar gelap rgb(17 17 16 / .35, .4, .5) di `website/style.css` → `--shadow-float`, `--shadow-card`, `--overlay`, karena warna hanya dari token
+  - Nilai lepas: garis 2, 3, 4, 8px dan radius 8px di `website/style.css` → `--border-strong`, `--border-thick`, `--border-accent`, `--border-frame`, `--r-small`, karena semua ketebalan garis di satu skala
+  - Nilai lepas: ukuran layout (kolom foto mentor 176px, gambar Bidang 200px, mock 240px, panel menu 320px, dan lainnya) dan 2px penyejajar icon di `website/style.css` → token di bagian Layout `tokens.css` dan `--optical-offset`, karena dipakai untuk semua layout, bukan sekali
+  - Dicatat tanpa ditanya (detail teknis): titik ganti `@media` 719 dan 1023px, letter-spacing dalam em, lebar baris 34em dan 13em, 1px di teks khusus screen reader, dan geser kecil animasi (translateY 1–14px)
 
 ## 7. State per layar (pekan 6)
 

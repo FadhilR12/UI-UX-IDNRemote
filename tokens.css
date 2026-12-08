@@ -1,6 +1,108 @@
-/* Design token kedua project (website/ dan app/).
-   Kosong sampai pekan 4. Di pekan 4, pindahkan warna, ukuran, spacing, dan radius
-   yang dipakai berulang ke sini, lalu pakai lewat var(--nama-token). */
+/* Design token Mentorku, dipakai website/ dan app/.
+   Nilai dari CLAUDE.md bagian 5 (typography dan warna) dan bagian 6 (token dan component).
+   Pakai lewat var(--nama-token). Nilai di luar token diputuskan di langkah 4.4. */
 
 :root {
+  /* ---------- Warna (bagian 5) ---------- */
+  --paper: #F4F3EE;      /* latar */
+  --ink: #111110;        /* teks utama, latar section hitam */
+  --lime: #B5FF00;       /* aksen: energi dan aksi utama */
+  --lime-ink: #4F7000;   /* hover teks dan garis di latar terang */
+  --muted: #595958;      /* teks keterangan */
+  --line: #CCCBC7;       /* garis kartu dan pemisah */
+  --ph: #E2E1DD;         /* placeholder foto, latar disabled */
+  --field-line: #868582; /* garis input */
+  --card: #FFFFFF;       /* latar kartu */
+  --success: #2E7D32;
+  --error: #C0392B;
+
+  /* ---------- Font dan type scale (bagian 5) ---------- */
+  --font-family: "Poppins", system-ui, sans-serif;
+  --font-12: 12px;  --line-16: 16px;  /* label */
+  --font-14: 14px;  --line-20: 20px;  /* teks kecil */
+  --font-16: 16px;  --line-24: 24px;  /* body */
+  --font-20: 20px;  --line-28: 28px;  /* teks pembuka; subjudul di HP */
+  --font-24: 24px;  --line-32: 32px;  /* subjudul; judul section di HP */
+  --font-32: 32px;  --line-40: 40px;  /* judul section; judul Hero di HP */
+  --font-40: 40px;  --line-48: 48px;  /* judul Hero */
+
+  /* ---------- Spacing scale (bagian 6) ----------
+     4–12 dalam satu info, 16 antar bagian satu kelompok dan antar kartu sejenis,
+     24 sebelum tombol, 32 kepala section ke isinya, 64 antar section (48 di HP) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* ---------- Icon (bagian 6) ---------- */
+  --icon-14: 14px;  /* di samping teks kecil: bintang rating, slot jam */
+  --icon-16: 16px;  /* kartu kecil yang melayang di Hero */
+  --icon-18: 18px;  /* tombol mock video call */
+  --icon-20: 20px;  /* default: list, FAQ, tombol */
+  --icon-24: 24px;  /* tombol buka dan tutup menu di HP */
+  --icon-gap: var(--space-8);       /* jarak icon ke teks */
+  --icon-gap-list: var(--space-12); /* jarak icon ke teks di list ✓ ✕ */
+
+  /* ---------- Button dan Input (bagian 6) ---------- */
+  --touch-min: 44px;     /* target sentuh minimal, juga tinggi tombol kecil */
+  --btn-height: 52px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --disabled-bg: var(--ph);
+  --disabled-text: var(--muted);
+
+  /* ---------- Garis dan radius ---------- */
+  --border: 1px;
+  --border-strong: 2px;   /* garis tombol, garis bawah link */
+  --border-thick: 3px;    /* cincin titik logo */
+  --border-accent: 4px;   /* garis hijau catatan mentor */
+  --border-frame: 8px;    /* bingkai video call */
+  --r-frame: 24px;
+  --r-card: 16px;
+  --r-medium: 12px;
+  --r-small: 10px;
+  --r-pill: 999px;
+  --r-round: 50%;
+
+  /* ---------- Ukuran elemen (langkah 4.4) ----------
+     titik, avatar, tombol bulat, foto kecil, tinggi header */
+  --size-8: 8px;
+  --size-12: 12px;
+  --size-28: 28px;
+  --size-32: 32px;
+  --size-40: 40px;
+  --size-48: 48px;
+  --size-56: 56px;
+  --size-72: 72px;
+  --header-height: var(--size-72);
+  --optical-offset: 2px; /* menyejajarkan icon 20px dengan baris teks 24px */
+
+  /* ---------- Layout (langkah 4.4) ---------- */
+  --container: 1200px;        /* lebar halaman */
+  --measure: 760px;           /* lebar judul section */
+  --nav-panel: 320px;         /* panel menu HP */
+  --hero-stage-max: 520px;    /* bingkai video call di Hero */
+  --call-max-h: 600px;
+  --mini-call-h: 132px;       /* video call kecil di mock Satu sesi */
+  --mock-min-h: 240px;        /* tinggi mock produk */
+  --float-slot-min: 232px;    /* kartu jadwal mengambang */
+  --float-note-max: 300px;    /* kartu catatan mengambang */
+  --mentor-photo-w: 176px;    /* kolom foto kartu mentor */
+  --mentor-photo-min-h: 220px;
+  --tile-img-h: 200px;        /* gambar kartu Bidang */
+  --tile-thumb: 96px;         /* gambar kartu Bidang di tablet */
+  --tile-thumb-sm: 80px;      /* gambar kartu Bidang di HP */
+
+  /* ---------- Bayangan dan latar gelap (langkah 4.4) ---------- */
+  --shadow-press: 0 4px 0 0 var(--ink);                  /* hover tombol primary */
+  --shadow-float: 0 18px 40px -18px rgb(17 17 16 / .35); /* kartu mengambang di Hero */
+  --shadow-card: 0 18px 40px -24px rgb(17 17 16 / .4);   /* hover kartu mentor */
+  --overlay: rgb(17 17 16 / .5);                         /* latar di balik menu HP */
+
+  /* ---------- Gerak ---------- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
 }
