@@ -1350,6 +1350,7 @@ a:focus-visible > .link-line {
 
 .mentor-head {
   display: grid;
+  grid-template-rows: auto 1fr auto; /* ruang sisa saat kartu disejajarkan masuk ke baris jabatan, tag tidak melar */
   gap: var(--space-4);
   justify-items: start;
 }
@@ -1370,6 +1371,12 @@ a:focus-visible > .link-line {
   font-size: var(--font-12);
   line-height: var(--line-16);
   font-weight: 600;
+}
+
+/* Tag bidang di kartu mentor: hitam dengan tulisan hijau, karena tidak bisa diklik (hijau penuh untuk aksi) */
+.mentor-card .tag {
+  background: var(--ink);
+  color: var(--lime);
 }
 
 .tag-line {

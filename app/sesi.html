@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail sesi | Mentorku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../website/style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+  <header class="app-header">
+    <div class="container header-row">
+      <a class="logo" href="beranda.html">Mentorku</a>
+      <span class="app-user"><span class="initials" aria-hidden="true">RS</span><span class="app-user-name">Rino Saputra</span></span>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="sesi-shell">
+      <a class="back-link" href="beranda.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Beranda</a>
+      <div class="sesi-wrap">
+        <article class="sesi-body panel" id="sesi-body"></article>
+        <aside class="sesi-aside" id="sesi-aside" aria-label="Ringkasan jadwal"></aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="sesi.js"></script>
+</body>
+</html>

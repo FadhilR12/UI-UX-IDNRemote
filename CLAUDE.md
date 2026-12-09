@@ -108,7 +108,7 @@ Isi "Tanggapan peserta" dari pesan peserta berikutnya; kalau belum ada, tulis "m
 
 ## Progres
 
-**Pekan sekarang:** 4
+**Pekan sekarang:** 5
 
 Setiap langkah punya panduan di `langkah/pekan-N.md` dengan nomor yang sama: kenapa, apa yang ditulis, template, dan kapan cukup. *(kamu)* = kamu yang menulis, di chat atau langsung di dokumen ini. *(Claude Code)* = Claude Code membangun dari tulisanmu. Langkah dicentang setelah kamu menilai hasilnya: lewat `/cek`, atau dengan bilang sudah pas.
 
@@ -146,10 +146,10 @@ _(dikerjakan dengan alur lama)_
 - [x] 4.5 Laporan pekan ini dengan `/laporan` *(kamu dan Claude Code)*
 
 ### Pekan 5 · Dari website ke web app
-- [ ] 5.1 Tulis sisa feedback pekan 1–4 yang dikerjakan dan alasannya *(kamu)*
-- [ ] 5.2 Kerjakan feedback itu di website *(Claude Code)*
-- [ ] 5.3 Tulis rencana kelima layar web app, termasuk kondisi layarnya *(kamu)*
-- [ ] 5.4 Bangun happy path onboarding, beranda user, dan layar inti produk dari token dan component website, dengan dua susunan untuk layar inti produk *(Claude Code, lalu kamu)*
+- [x] 5.1 Tulis sisa feedback pekan 1–4 yang dikerjakan dan alasannya *(kamu)*
+- [x] 5.2 Kerjakan feedback itu di website *(Claude Code)*
+- [x] 5.3 Tulis rencana kelima layar web app, termasuk kondisi layarnya *(kamu)*
+- [x] 5.4 Bangun happy path onboarding, beranda user, dan layar inti produk dari token dan component website, dengan dua susunan untuk layar inti produk *(Claude Code, lalu kamu)*
 - [ ] 5.5 Siapkan penjelasan untuk Review fase 1 *(kamu)*
 - [ ] 5.6 Laporan pekan ini dengan `/laporan` *(kamu dan Claude Code)*
 
@@ -220,7 +220,7 @@ _Disalin Claude Code dari brief di langkah 1.1, apa adanya. Kalau ada yang teras
 - F1 langkah 3 (Daftar): butuh validasi, karena email jika tidak sesua dengan format dan salah membuat user tidak bisa mendaftarkan dirinya ke web.
 - F2 langkah 3 (jadwal dan bayar): saat user melakukan pembayaran membutuhkan loading dan block sampai ssesi terkonfirmasi sehingga tidak menyebabkan multiple click yang mengakibatkan user membayar lebih dari 1 kali
 - F2 langhak 3 (jadwal dan pembayaran): butuh pesan error saat terjadi kegagalan, rollback ke form pengisian dan form tetap terisi hanya saja kembali sebelum dia menekan submit, karena jika user tidak mendapatkan pesan error user akan mengira sudah berhasil melakukan pembayaran sesi, ditambah jika itu error dan tidak di rollback maka akan ada kemungkinan uang user akan terambil walaupun error
-- F3 langkah 4 (Detail sesi): butuh loading dan tombol nonaktif, karena dapat mengurangi jatah sesi user (asumsi: jika user menekan pesan lagi maka akan terjadwal secara otomatis dengan mentor yang sama akan tetapi beda hari saja)
+- F3 langkah 4 (Detail sesi): butuh loading dan tombol nonaktif, karena dapat mengurangi jatah sesi user (diubah di 5.1: Pesan lagi membawa user ke Pilih jadwal dan bayar dengan mentor yang sama sudah terpilih, seperti autofill, karena user akan merasa aman ketika dia melihat sendiri prosesnya dan jatah sesi ini terbatas)
 
 _Panduan, format, dan contoh setiap bagian ada di `langkah/pekan-1.md`._
 
@@ -295,6 +295,7 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
   1. Pencarian mentor: pengunjung memasukkan kriteria untuk menemukan mentor yang dicari, dengan pilihan bidang berupa chip yang bisa diklik (referensi: section Categories di skillex.webflow.io) · menjawab M1 dan M2
   2. List mentor: menampilkan semua mentor beserta detailnya langsung di list (tanpa popup), dengan tombol Pesan sesi di setiap mentor. Pesan sesi berupa kartu yang bisa diklik (tanpa tombol terlihat, referensi: OLX), dengan panah ↗ di kartu khusus di HP; di HP foto mentor jadi kotak kecil di samping nama · menjawab M1, M3
 - **Redesign (revisi peserta, 7 Desember):** pencarian jadi kolom besar dengan icon dan chip di dalamnya, dan bisa dibuka dari Beranda dengan topik terisi. Kartu mentor dengan foto lebih besar dan rating berbintang; isi kartu yang bersebelahan sejajar mengikuti kartu tertinggi (nama, ringkasan, topik, angka). Di HP topik disembunyikan karena ringkasan sudah menjelaskannya.
+- **Tag bidang (keputusan 5.1):** tag bidang di kartu mentor berlatar hitam dengan tulisan hijau, bukan hijau penuh, agar menghindari kebingungan apakah itu bisa diklik atau tidak (hijau penuh untuk aksi).
 
 **Section: List mentor** (langkah 2.5)
 - Tujuan: Pengunjung dapat mencari mentor yang sesuai dengan kriteria dan menampilkan semua mentor beserta detailnya sebagai default
@@ -309,9 +310,8 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 - **Posisi di flow:** datang dari Beranda atau Daftar mentor, lanjut ke Daftar
 - **Satu aksi utama:** Daftar
 - **Urutan section:**
-  1. Benefit: menunjukkan apa saja yang didapat dari sesi · menjawab M2
-  2. Harga: menampilkan dua pilihan, coba 1 sesi dan Paket 4 sesi. 1 sesi tampil paling menonjol, Paket 4 sesi tetap terlihat dengan label rekomendasi. Tombol Daftar dan coba 1 sesi disatukan di kartu Per sesi (section Ajakan untuk mencoba dihapus), dan kartu Paket 4 sesi punya tombol sekunder bergaris supaya paket tetap bisa dipilih tanpa bersaing dengan 1 sesi. Kedua kartu sama tinggi dan selebar halaman, rata kiri dengan judul seperti section lain · menjawab M2, aksi utama
-  3. FAQ (baru, revisi peserta 7 Desember, ref. Wanaka): lima pertanyaan dari `data/faq.json` yang bisa dibuka-tutup, setelah kotak harga, untuk menjawab keraguan terakhir sebelum Daftar · menjawab M2
+  1. Harga: menampilkan dua pilihan, coba 1 sesi dan Paket 4 sesi. 1 sesi tampil paling menonjol, Paket 4 sesi tetap terlihat dengan label rekomendasi. Tombol Daftar dan coba 1 sesi disatukan di kartu Per sesi (section Ajakan untuk mencoba dihapus), dan kartu Paket 4 sesi punya tombol sekunder bergaris supaya paket tetap bisa dipilih tanpa bersaing dengan 1 sesi. Kedua kartu sama tinggi dan selebar halaman, rata kiri dengan judul seperti section lain. Benefit tidak dihapus melainkan disatukan ke dalam harga: setiap kartu punya daftar "Yang kamu dapat", sehingga benefitnya tetap terlihat (keputusan 5.1) · menjawab M2, aksi utama
+  2. FAQ (baru, revisi peserta 7 Desember, ref. Wanaka): lima pertanyaan dari `data/faq.json` yang bisa dibuka-tutup, setelah kotak harga, untuk menjawab keraguan terakhir sebelum Daftar · menjawab M2
 
 **Section: [nama, misalnya Hero]** (diisi saat section ini diperbaiki)
 - Tujuan: [apa yang harus dipahami atau dilakukan user di section ini]
@@ -321,6 +321,70 @@ Mode tampilan menentukan seberapa jadi tampilannya: `wireframe` (pekan 2, websit
 - Kenapa layout ini: [alasan dengan prinsip, bukan "lebih bagus"]
 
 ### P2 · Web app
+
+#### Daftar
+
+- **Tujuan layar:** user bisa mendaftar akun sampai selesai lewat tampilan dan flow yang simpel.
+- **Tugas user di layar ini:** mengisi form lalu mendaftar.
+- **Posisi di flow:** F1, datang dari tombol Pesan sesi di website, lanjut ke Onboarding.
+- **Satu aksi utama:** Daftar
+- **Urutan section:**
+  1. Nama aplikasi: sebagai penanda perusahaan, supaya user tahu dia mendaftar ke Mentorku · menjawab F1
+  2. Form: untuk mengisi data user agar akunnya bisa dikonfirmasi (maksudnya pengecekan dari database, bukan verifikasi email; yang ditampilkan hanya error-errornya) · menjawab F1
+- **Kondisi layar:** email salah format dan email sudah terdaftar (tampilkan error), loading setelah tombol Daftar ditekan (tombol nonaktif).
+
+#### Onboarding: pilih bidang dan tujuan
+
+- **Tujuan layar:** user dapat memasukkan kriteria sesi yang dia inginkan.
+- **Tugas user di layar ini:** mengisi semua kriteria.
+- **Posisi di flow:** F2, datang dari Daftar, lanjut ke Pilih jadwal dan bayar.
+- **Satu aksi utama:** Pilih mentor
+- **Pola:** satu langkah per layar (terinspirasi Duolingo), dengan progress bar dan animasi swipe di setiap langkah.
+- **Urutan section:**
+  1. Bidang: di langkah pertama karena mempersempit pilihan user, jadi lebih efisien daripada tujuan dulu · menjawab F2 (P2 M1)
+  2. Tujuan: diteruskan ke mentor supaya mentor dapat gambaran apa yang user mau · menjawab F2 (P2 M1)
+  3. Rekomendasi mentor: user memilih sendiri mentor yang paling klop dengannya · menjawab F2 (P2 M1)
+- **Kondisi layar:** error kalau user menekan Lanjut tanpa mengisi, tombol nonaktif setelah ditekan sampai pindah langkah.
+
+#### Beranda user: sesi mendatang
+
+- **Tujuan layar:** halaman utama saat user membuka aplikasi, setelah daftar dan onboarding; tempat user mengecek sesi berikutnya, membaca catatan dari mentor, dan memesan sesi berikutnya.
+- **Tugas user di layar ini:** mengecek sesi berikutnya.
+- **Posisi di flow:** F3, datang dari membuka aplikasi (user lama) atau setelah onboarding dan sesi pertama terkonfirmasi (user baru), lanjut ke Detail sesi.
+- **Satu aksi utama:** Lihat detail sesi
+- **Urutan section:**
+  1. Sesi berikutnya: tanggal, jam WIB, mentor, masuk video call, dan jadwal ulang; paling atas karena user datang untuk mengecek sesi berikutnya · menjawab P2 M2
+  2. Catatan terakhir dari mentor: catatan sesi lalu bisa langsung dibaca · menjawab P2 M3
+  3. Jatah sesi dan pesan lagi: sisa sesi dan tombol untuk memesan sesi berikutnya · menjawab F3
+- **Kondisi layar:** error jaringan, loading dengan overlay saat halaman atau jadwal dimuat.
+
+#### Pilih jadwal dan bayar, dengan profil mentor ringkas
+
+- **Tujuan layar:** user bisa memilih jadwal dan membayar sesi.
+- **Tugas user di layar ini:** memesan sesi.
+- **Posisi di flow:** F2 dan F3, datang dari Onboarding (F2) atau Pesan lagi di Detail sesi (F3), lanjut ke Sesi terkonfirmasi.
+- **Satu aksi utama:** Bayar dan pesan sesi
+- **Urutan section:**
+  1. Profil mentor ringkas: ditampilkan sebelum pilih jadwal supaya user gampang tahu mentor yang dia pesan · menjawab P2 M1
+  2. Pilih jadwal: jadwal kosong mentor untuk satu minggu ke depan · menjawab P2 M1
+  3. Pilih pembayaran: semua pilihan plan tetap tampil, Per sesi di-highlight sebagai percobaan pertama; setelah user pernah membayar satu sesi, Paket 4 sesi diberi label rekomendasi untuk memenuhi kebutuhan bisnis · menjawab P2 M1
+- **Kondisi layar:** error (misalnya jadwal penuh), tombol nonaktif dan loading saat membayar; dari Pesan lagi, semua isian sudah terisi otomatis kecuali jadwal.
+
+#### Detail sesi: catatan dan jadwal ulang
+
+- **Tujuan layar:** user bisa tahu detail sesinya: mentornya siapa, sesinya membahas apa, dan jadwalnya kapan; setelah sesi selesai, user bisa membaca catatan dari mentor.
+- **Tugas user di layar ini:** mengetahui jadwal sesi yang dia pilih.
+- **Posisi di flow:** F3, datang dari Beranda user, lanjut ke Pilih jadwal dan bayar (kalau menekan Pesan lagi) atau kembali ke Beranda user.
+- **Satu aksi utama:** Jadwal ulang untuk sesi yang akan datang; Pesan lagi untuk sesi yang sudah selesai.
+- **Urutan section (sesi yang akan datang):**
+  1. Mentor: supaya user tahu dulu siapa mentornya · menjawab P2 M2
+  2. Isi sesi: benefit yang ada di sesi ini dan apa yang akan user lakukan · menjawab P2 M2
+  3. Jadwal dan jadwal ulang: supaya user tahu kapan sesinya, dan bisa menjadwal ulang · menjawab P2 M2
+- **Urutan section (sesi yang sudah selesai):**
+  1. Mentor · menjawab P2 M3
+  2. Catatan dari mentor: di bawah mentor, otomatis muncul setelah sesi selesai · menjawab P2 M3
+  3. Isi sesi dan jadwal: walaupun sesi sudah selesai, jadwalnya tetap tampil dengan detail hari dan tanggal yang jelas · menjawab P2 M3
+- **Kondisi layar:** kosong kalau belum ada sesi; catatan belum ada kalau sesi belum selesai; tombol Jadwal ulang aktif sampai 24 jam sebelum sesi, setelah lewat batas itu nonaktif (tidak dihilangkan).
 
 #### [Nama layar, misalnya Beranda user]
 

@@ -1,0 +1,1130 @@
+/* Mentorku web app (pekan 5, happy path).
+   Memakai ../tokens.css dan component dari ../website/style.css (Button, Input, chip, tag, avatar, fokus).
+   File ini hanya menyusun layar web app; semua nilai lewat token. */
+
+/* ---------- Kerangka ---------- */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: var(--border) solid var(--line);
+}
+
+.app-header .header-row {
+  gap: var(--space-16);
+}
+
+.app-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.menu {
+  position: relative;
+}
+
+.icon-btn,
+.avatar-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border: 0;
+  border-radius: var(--r-round);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .2s;
+}
+
+.icon-btn:hover,
+.icon-btn[aria-expanded="true"] {
+  background: var(--ph);
+}
+
+.icon-btn .dot {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  width: var(--size-8);
+  height: var(--size-8);
+  border-radius: var(--r-round);
+  background: var(--error);
+  box-shadow: 0 0 0 var(--border-strong) var(--paper);
+}
+
+/* Avatar navbar lebih kecil (revisi peserta) */
+.initials {
+  display: grid;
+  place-items: center;
+  width: var(--size-32);
+  height: var(--size-32);
+  border-radius: var(--r-round);
+  background: var(--ink);
+  color: var(--lime);
+  font-size: var(--font-12);
+  line-height: var(--line-16);
+  font-weight: 600;
+  transition: box-shadow .2s;
+}
+
+.avatar-btn:hover .initials,
+.avatar-btn[aria-expanded="true"] .initials {
+  box-shadow: 0 0 0 var(--border-thick) var(--lime);
+}
+
+.menu-pop {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: var(--space-4);
+  width: var(--nav-panel); /* dilebarkan (revisi peserta) */
+  max-width: calc(100vw - var(--space-32));
+  padding: var(--space-8);
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow: var(--shadow-float);
+}
+
+.menu-title {
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+  font-weight: 600;
+}
+
+.menu-title .muted {
+  font-weight: 400;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap-list);
+  min-height: var(--touch-min);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--r-medium);
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+  text-decoration: none;
+  transition: background-color .2s;
+}
+
+.menu-item:hover {
+  background: var(--paper);
+}
+
+.menu-item b {
+  font-weight: 600;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-48) var(--space-32) var(--space-64);
+}
+
+.app-narrow {
+  max-width: calc(var(--measure) + var(--space-64));
+}
+
+.app-title {
+  display: grid;
+  gap: var(--space-8);
+  margin-bottom: var(--space-32);
+}
+
+.app-title h1 {
+  font-size: var(--font-32);
+  line-height: var(--line-40);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  min-height: var(--touch-min);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color .2s;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.panel {
+  padding: var(--space-24);
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--card);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  margin-bottom: var(--space-16);
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.panel-head .icon {
+  width: var(--icon-16);
+  height: var(--icon-16);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+}
+
+.text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  min-height: var(--touch-min);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.text-action:hover {
+  color: var(--lime-ink);
+}
+
+/* Baris mentor: avatar, nama, jabatan */
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.who img {
+  width: var(--size-40);
+  height: var(--size-40);
+  border-radius: var(--r-round);
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.who-name {
+  font-weight: 600;
+}
+
+.who-title {
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+  color: var(--muted);
+}
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+  color: var(--muted);
+}
+
+.stat-row b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stat-row .icon {
+  width: var(--icon-14);
+  height: var(--icon-14);
+  fill: var(--ink);
+  vertical-align: calc(var(--optical-offset) * -1);
+}
+
+/* Catatan mentor: garis hijau seperti di mock website */
+.note {
+  margin: 0;
+  padding: var(--space-16);
+  border-radius: var(--r-medium);
+  background: var(--paper);
+  border-left: var(--border-accent) solid var(--lime);
+}
+
+/* ---------- Tiket sesi: satu-satunya elemen yang menonjol ---------- */
+
+.ticket {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  border-radius: var(--r-card);
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.ticket-date {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-24) var(--space-32);
+  background: var(--lime);
+  color: var(--ink);
+  text-align: center;
+}
+
+.ticket-day {
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+  font-weight: 600;
+}
+
+.ticket-num {
+  font-size: var(--font-40);
+  line-height: var(--line-48);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ticket-month {
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+}
+
+.ticket-body {
+  display: grid;
+  gap: var(--space-16);
+  padding: var(--space-24) var(--space-32);
+}
+
+.ticket-body h3 {
+  font-size: var(--font-24);
+  line-height: var(--line-32);
+}
+
+.ticket .who-title,
+.ticket .meta {
+  color: var(--line);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--icon-gap);
+}
+
+.meta .icon {
+  width: var(--icon-16);
+  height: var(--icon-16);
+}
+
+.ticket-meta {
+  margin: 0;
+}
+
+/* Jadwal ulang di kanan: blok aksi bergaris hijau, beda dari blok tanggal yang hijau penuh (revisi peserta).
+   Tanggal = informasi (padat), Jadwal ulang = aksi (garis, terisi saat hover). */
+.ticket-side {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-8);
+  margin: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  border: var(--border-strong) dashed var(--lime);
+  border-radius: var(--r-medium);
+  color: var(--lime);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.ticket-side .icon {
+  width: var(--icon-24);
+  height: var(--icon-24);
+}
+
+.ticket-side:hover {
+  border-style: solid;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.ticket-side:focus-visible {
+  outline: var(--focus-width) solid var(--lime);
+  outline-offset: var(--focus-offset);
+}
+
+.ticket .actions {
+  margin-top: 0;
+}
+
+.ticket .btn-secondary {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.ticket .btn-secondary:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.ticket .text-action {
+  color: var(--paper);
+}
+
+.ticket .text-action:hover {
+  color: var(--lime);
+}
+
+.ticket :focus-visible {
+  outline-color: var(--lime);
+}
+
+/* ---------- Beranda user ---------- */
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-24);
+  margin-top: var(--space-24);
+}
+
+.home-section-title {
+  margin-bottom: var(--space-16);
+  font-size: var(--font-20);
+  line-height: var(--line-28);
+}
+
+.note-from {
+  margin-bottom: var(--space-12);
+}
+
+/* Kartu catatan: seluruh kartu bisa diklik ke detail sesi (revisi peserta) */
+.note-card {
+  display: grid;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-medium);
+  background: var(--paper);
+  text-decoration: none;
+  transition: border-color .2s, transform .2s var(--ease);
+}
+
+.note-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.note-card .note {
+  display: block;
+  padding: var(--space-12) var(--space-16);
+  background: var(--card);
+}
+
+/* Catatan mentor sebagai kartu yang bisa digeser, dengan titik penanda di bawahnya (pilihan peserta) */
+.note-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: var(--space-16);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--r-medium);
+}
+
+.note-track::-webkit-scrollbar {
+  display: none;
+}
+
+.note-track .note-card {
+  scroll-snap-align: start;
+}
+
+.note-track:hover .note-card,
+.note-track .note-card:hover {
+  transform: none;
+}
+
+/* Titik di tengah seperti slide postingan Instagram, tombol Semua catatan di kanan (revisi peserta) */
+.note-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.note-dots {
+  grid-column: 2;
+  display: flex;
+}
+
+.note-all {
+  grid-column: 3;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.note-all {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-14);
+  cursor: pointer;
+}
+
+.note-dots {
+  gap: var(--space-8);
+}
+
+.note-dot {
+  width: var(--size-8);
+  height: var(--size-8);
+  border-radius: var(--r-round);
+  background: var(--line);
+  transition: background-color .2s, transform .2s var(--ease);
+}
+
+.note-dot.is-active {
+  background: var(--ink);
+  transform: scale(1.25);
+}
+
+/* Overlay di tengah layar untuk daftar semua catatan */
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal {
+  width: min(var(--measure), calc(100% - var(--space-32)));
+  max-height: calc(100vh - var(--space-64));
+  overflow: hidden;
+  padding: var(--space-24);
+  border: 0;
+  border-radius: var(--r-frame);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+}
+
+.modal::backdrop {
+  background: var(--overlay);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-bottom: var(--space-16);
+}
+
+.modal-head h2 {
+  font-size: var(--font-20);
+  line-height: var(--line-28);
+}
+
+.modal-list {
+  display: grid;
+  gap: var(--space-12);
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: var(--space-4);
+}
+
+/* Firefox: scrollbar tipis bawaan */
+@supports not selector(::-webkit-scrollbar) {
+  .modal-list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--field-line) transparent;
+  }
+}
+
+/* Scrollbar terlihat hanya kalau daftarnya lebih panjang dari overlay (revisi peserta) */
+.modal-list::-webkit-scrollbar {
+  width: var(--size-8);
+}
+
+.modal-list::-webkit-scrollbar-thumb {
+  border-radius: var(--r-pill);
+  background: var(--field-line);
+}
+
+.modal-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Jatah sesi seperti nyawa: satu balok per sesi, hijau = tersisa, abu = sudah dipakai (revisi peserta) */
+.lives {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+
+/* Balok setinggi 72 dan selebar kartu, seperti sel baterai (revisi peserta) */
+.lives span {
+  height: var(--size-72);
+  border-radius: var(--r-medium);
+  background: var(--ph);
+}
+
+.lives .is-left {
+  background: var(--lime);
+  box-shadow: inset 0 0 0 var(--border-strong) var(--ink);
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: var(--space-24);
+}
+
+.quota-text,
+.ticket-meta {
+  margin: 0;
+}
+
+.quota-text b {
+  font-size: var(--font-24);
+  line-height: var(--line-32);
+}
+
+/* ---------- Onboarding ---------- */
+
+/* Kartu di tengah halaman, isinya rata kiri; progress bar tetap di atas (revisi peserta) */
+.onb-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.onb {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+.onb-progress {
+  display: grid;
+  gap: var(--space-8);
+  margin-bottom: var(--space-48);
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+  color: var(--muted);
+}
+
+.onb-bar {
+  height: var(--size-8);
+  border-radius: var(--r-pill);
+  background: var(--ph);
+  overflow: hidden;
+}
+
+.onb-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+
+.onb-viewport {
+  overflow: hidden;
+}
+
+.onb-track {
+  display: flex;
+  align-items: flex-start; /* tinggi kartu mengikuti isinya */
+  transition: transform .45s var(--ease);
+}
+
+.onb-step {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: var(--space-32);
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-frame);
+  background: var(--card);
+}
+
+/* Chip bidang sebagai grid yang rata: lebar sama, teks di tengah (revisi peserta) */
+.onb-step .chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.onb-step .chip {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--r-medium);
+}
+
+/* Error langkah 1 menempel di bawah deskripsi, menjauh dari pilihan bidang (revisi peserta) */
+.onb-step .lead + .onb-error {
+  margin: calc(var(--space-24) * -1) 0 var(--space-24);
+}
+
+.onb-step[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.onb-step h1 {
+  font-size: var(--font-32);
+  line-height: var(--line-40);
+  margin-bottom: var(--space-8);
+}
+
+.onb-step .lead {
+  margin: 0 0 var(--space-32);
+}
+
+.onb-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+  margin-top: var(--space-32);
+}
+
+.onb-nav [data-next]:only-child {
+  flex: 1;
+}
+
+/* Judul langkah menerima fokus dari script supaya screen reader membacanya; tanpa garis fokus */
+.onb-step h1:focus {
+  outline: none;
+}
+
+.goal-recap {
+  display: flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  margin-bottom: var(--space-24);
+  font-weight: 600;
+}
+
+.goal-recap .icon {
+  color: var(--lime-ink);
+}
+
+.rec-list {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.rec {
+  display: grid;
+  grid-template-columns: var(--size-72) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border: var(--border) solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--card);
+}
+
+.rec-top {
+  border: var(--border-strong) solid var(--ink);
+}
+
+.rec img {
+  width: var(--size-72);
+  height: var(--size-72);
+  border-radius: var(--r-medium);
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.rec-body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rec-summary {
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+}
+
+/* ---------- Detail sesi ---------- */
+
+.sesi-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12) var(--space-16);
+  margin-bottom: var(--space-32);
+}
+
+.sesi-head h1 {
+  font-size: var(--font-32);
+  line-height: var(--line-40);
+}
+
+/* Jarak di dalam section mengikuti spacing scale: 16 antar bagian, 24 sebelum tombol */
+.sesi-section {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.sesi-section h2 {
+  margin: 0;
+}
+
+.sesi-section .actions {
+  margin-top: var(--space-8);
+}
+
+.sesi-section + .sesi-section {
+  margin-top: var(--space-32);
+  padding-top: var(--space-32);
+  border-top: var(--border) solid var(--line);
+}
+
+.sesi-section h2 {
+  font-size: var(--font-20);
+  line-height: var(--line-28);
+}
+
+.mentor-block {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.mentor-block img {
+  width: var(--size-72);
+  height: var(--size-72);
+  border-radius: var(--r-medium);
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.mentor-block .who-name {
+  font-size: var(--font-20);
+  line-height: var(--line-28);
+}
+
+.check-list {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.check-list li {
+  display: flex;
+  gap: var(--icon-gap-list);
+}
+
+.check-list .icon {
+  margin-top: var(--optical-offset);
+  color: var(--lime-ink);
+}
+
+/* Jadwal disorot: blok tanggal hijau seperti tiket Beranda, info jam di sebelahnya (revisi peserta) */
+.when-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  border: var(--border-strong) solid var(--ink);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--card);
+}
+
+.when-tile {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  height: 100%;
+  align-content: center;
+  padding: var(--space-16) var(--space-24);
+  background: var(--lime);
+  color: var(--ink);
+  text-align: center;
+}
+
+.when-card.is-done {
+  border-color: var(--line);
+}
+
+.when-card.is-done .when-tile {
+  background: var(--ph);
+}
+
+.when-card .when {
+  padding: var(--space-16) var(--space-24);
+}
+
+.when {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.when-date {
+  font-size: var(--font-24);
+  line-height: var(--line-32);
+  font-weight: 600;
+}
+
+.hint-line {
+  margin: var(--space-12) 0 0;
+  font-size: var(--font-14);
+  line-height: var(--line-20);
+  color: var(--muted);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--icon-gap);
+  justify-self: start;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--lime);
+  font-size: var(--font-12);
+  line-height: var(--line-16);
+  font-weight: 600;
+}
+
+.status-pill.is-done {
+  background: var(--ph);
+  color: var(--ink);
+}
+
+/* Susunan 1: satu kolom di tengah halaman (revisi peserta) */
+.layout-1 .sesi-shell {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+/* Tombol aksi selebar kartu, bertumpuk (revisi peserta) */
+.layout-1 .sesi-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout-1 .sesi-actions .btn {
+  width: 100%;
+}
+
+.layout-1 .sesi-aside {
+  display: none;
+}
+
+/* Susunan 2: dua kolom di desktop. Isi di kiri, ringkasan jadwal dan aksi menempel di kanan. */
+.layout-2 .sesi-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--float-note-max);
+  gap: var(--space-32);
+  align-items: start;
+}
+
+.layout-2 .sesi-aside {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-24));
+  display: grid;
+  gap: var(--space-16);
+}
+
+.layout-2 .sesi-aside .btn {
+  width: 100%;
+}
+
+.layout-2 .sesi-aside .hint-line {
+  margin-top: var(--space-12);
+}
+
+.layout-2 .sesi-body .sesi-actions {
+  display: none;
+}
+
+/* Susunan 2 di desktop: jadwal cukup sekali, di kolom kanan */
+@media (min-width: 1024px) {
+  .layout-2 .sesi-jadwal,
+  .layout-2 .sesi-when {
+    display: none;
+  }
+}
+
+.sesi-section p,
+.sesi-section .hint-line {
+  margin: 0;
+}
+
+/* ---------- Gerak ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-track,
+  .onb-bar span {
+    transition: none;
+  }
+}
+
+/* ---------- HP ---------- */
+
+@media (max-width: 1023px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layout-2 .sesi-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Di HP susunan 2 memakai bar aksi yang menempel di bawah; urutan isi tetap sama */
+  .layout-2 .sesi-aside {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    gap: var(--space-8);
+    padding: var(--space-12) var(--space-16);
+    background: var(--card);
+    border-top: var(--border) solid var(--line);
+  }
+
+  .layout-2 .sesi-aside .aside-summary,
+  .layout-2 .sesi-aside .aside-secondary,
+  .layout-2 .sesi-aside .hint-line {
+    display: none;
+  }
+
+  .layout-2 .app-main {
+    padding-bottom: calc(var(--btn-height) * 3);
+  }
+}
+
+@media (max-width: 719px) {
+  .app-main {
+    padding: var(--space-32) var(--space-16) var(--space-48);
+  }
+
+  .app-title h1,
+  .sesi-head h1,
+  .onb-step h1 {
+    font-size: var(--font-24);
+    line-height: var(--line-32);
+  }
+
+  .ticket-side {
+    grid-auto-flow: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 var(--space-16) var(--space-16);
+    padding: var(--space-12) var(--space-16);
+  }
+
+  .panel {
+    padding: var(--space-16);
+  }
+
+  .ticket {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticket-date {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: baseline;
+    gap: var(--space-8);
+    padding: var(--space-12) var(--space-16);
+  }
+
+  .ticket-num {
+    font-size: var(--font-24);
+    line-height: var(--line-32);
+  }
+
+  .ticket-body {
+    padding: var(--space-16);
+  }
+
+  .ticket-body h3 {
+    font-size: var(--font-20);
+    line-height: var(--line-28);
+  }
+
+  .actions .btn {
+    width: 100%;
+  }
+
+  .rec {
+    grid-template-columns: var(--size-56) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .rec img {
+    width: var(--size-56);
+    height: var(--size-56);
+  }
+
+  .when-tile {
+    padding: var(--space-12) var(--space-16);
+  }
+
+  .when-card .when {
+    padding: var(--space-12) var(--space-16);
+  }
+
+  .when-card .when-date {
+    font-size: var(--font-20);
+    line-height: var(--line-28);
+  }
+
+  .when-card .ticket-num {
+    font-size: var(--font-32);
+    line-height: var(--line-40);
+  }
+
+  .rec .btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .onb-nav .btn {
+    flex: 1;
+  }
+
+  .onb-step {
+    padding: var(--space-24) var(--space-16);
+  }
+
+  .onb-step .chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

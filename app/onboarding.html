@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kenalan dulu: mau latihan apa? | Mentorku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../website/style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app">
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+  <header class="app-header">
+    <div class="container header-row">
+      <a class="logo" href="beranda.html">Mentorku</a>
+
+    </div>
+  </header>
+
+  <main id="main" class="app-main onb-page">
+    <div class="onb">
+      <div class="onb-progress">
+        <span id="onb-count" aria-live="polite">Langkah 1 dari 3</span>
+        <div class="onb-bar" aria-hidden="true"><span id="onb-bar"></span></div>
+      </div>
+
+      <div class="onb-viewport">
+        <div class="onb-track" id="onb-track">
+
+          <section class="onb-step" id="step-1" aria-labelledby="s1-title">
+            <h1 id="s1-title" tabindex="-1">Mau latihan apa dulu?</h1>
+            <p class="lead">Pilih satu bidang. Nanti kamu bisa ganti di sesi berikutnya.</p>
+            <p class="field-error onb-error" id="bidang-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Pilih satu bidang dulu, ya.</p>
+            <fieldset class="chips" id="bidang" aria-describedby="bidang-error">
+              <legend class="sr-only">Bidang</legend>
+            </fieldset>
+            <div class="onb-nav">
+              <button type="button" class="btn btn-primary" data-next>Lanjut</button>
+            </div>
+          </section>
+
+          <section class="onb-step" id="step-2" aria-labelledby="s2-title" aria-hidden="true">
+            <h1 id="s2-title" tabindex="-1">Targetmu beberapa bulan lagi apa?</h1>
+            <p class="lead">Mentormu baca ini sebelum sesi, jadi dia tahu kamu mau ke mana.</p>
+            <div class="field">
+              <label class="field-label" for="tujuan">Targetmu</label>
+              <p class="field-error" id="tujuan-error" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Tulis targetmu dulu, satu kalimat cukup.</p>
+              <div class="input">
+                <input id="tujuan" name="tujuan" type="text" placeholder="Contoh: lolos interview untuk posisi tech lead" autocomplete="off">
+              </div>
+            </div>
+            <div class="onb-nav">
+              <button type="button" class="btn btn-secondary" data-prev>Kembali</button>
+              <button type="button" class="btn btn-primary" data-next>Lihat mentor yang cocok</button>
+            </div>
+          </section>
+
+          <section class="onb-step" id="step-3" aria-labelledby="s3-title" aria-hidden="true">
+            <h1 id="s3-title" tabindex="-1">Mentor yang cocok buatmu</h1>
+            <p class="goal-recap"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span id="goal-recap"></span></p>
+            <ul class="rec-list plain-list" id="rec-list"></ul>
+            <div class="onb-nav">
+              <button type="button" class="btn btn-secondary" data-prev>Kembali</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>
